@@ -1,0 +1,271 @@
+{
+  "generatedAt": "2026-11-17T14:18:13.348Z",
+  "dataEnds": "2026-11-14T21:30:00.000Z",
+  "leverage": 5,
+  "startUsdt": 74,
+  "fees": "0.13% each side plus model margin interest",
+  "rules": {
+    "breakout20": {
+      "name": "20-hour uptrend breakout",
+      "maxBars": 48,
+      "tpAtr": 2,
+      "slAtr": 2
+    },
+    "ema50Reclaim": {
+      "name": "EMA50 reclaim after pullback",
+      "maxBars": 36,
+      "tpAtr": 1.5,
+      "slAtr": 2
+    }
+  },
+  "results": {
+    "currentDipAndShort": {
+      "older": {
+        "signals": 214,
+        "trades": 146,
+        "wins": 121,
+        "endUsdt": 4779.22,
+        "returnPct": 6358.41,
+        "maxDdPct": 39.15
+      },
+      "year2026": {
+        "signals": 74,
+        "trades": 52,
+        "wins": 45,
+        "endUsdt": 273.39,
+        "returnPct": 269.44,
+        "maxDdPct": 54.48
+      },
+      "lastYear": {
+        "signals": 82,
+        "trades": 59,
+        "wins": 50,
+        "endUsdt": 338.36,
+        "returnPct": 357.24,
+        "maxDdPct": 54.48
+      }
+    },
+    "breakout20": {
+      "older": {
+        "signals": 1264,
+        "trades": 138,
+        "wins": 62,
+        "endUsdt": 0.46,
+        "returnPct": -99.38,
+        "maxDdPct": 99.43
+      },
+      "year2026": {
+        "signals": 458,
+        "trades": 207,
+        "wins": 109,
+        "endUsdt": 0.49,
+        "returnPct": -99.34,
+        "maxDdPct": 99.5
+      },
+      "lastYear": {
+        "signals": 468,
+        "trades": 207,
+        "wins": 110,
+        "endUsdt": 0.49,
+        "returnPct": -99.33,
+        "maxDdPct": 99.33
+      }
+    },
+    "ema50Reclaim": {
+      "older": {
+        "signals": 979,
+        "trades": 149,
+        "wins": 77,
+        "endUsdt": 0.49,
+        "returnPct": -99.33,
+        "maxDdPct": 99.38
+      },
+      "year2026": {
+        "signals": 399,
+        "trades": 94,
+        "wins": 46,
+        "endUsdt": 0.46,
+        "returnPct": -99.38,
+        "maxDdPct": 99.42
+      },
+      "lastYear": {
+        "signals": 409,
+        "trades": 89,
+        "wins": 43,
+        "endUsdt": 0.42,
+        "returnPct": -99.44,
+        "maxDdPct": 99.57
+      }
+    }
+  },
+  "lowerLeverage": {
+    "currentDipAndShort": {
+      "1": {
+        "older": {
+          "signals": 214,
+          "trades": 146,
+          "wins": 121,
+          "endUsdt": 236.08,
+          "returnPct": 219.02,
+          "maxDdPct": 11.7
+        },
+        "year2026": {
+          "signals": 74,
+          "trades": 52,
+          "wins": 45,
+          "endUsdt": 117.14,
+          "returnPct": 58.29,
+          "maxDdPct": 11.97
+        }
+      },
+      "2": {
+        "older": {
+          "signals": 214,
+          "trades": 146,
+          "wins": 121,
+          "endUsdt": 607.74,
+          "returnPct": 721.27,
+          "maxDdPct": 23.24
+        },
+        "year2026": {
+          "signals": 74,
+          "trades": 52,
+          "wins": 45,
+          "endUsdt": 171,
+          "returnPct": 131.08,
+          "maxDdPct": 23.66
+        }
+      },
+      "3": {
+        "older": {
+          "signals": 214,
+          "trades": 146,
+          "wins": 121,
+          "endUsdt": 1292.8,
+          "returnPct": 1647.03,
+          "maxDdPct": 23.56
+        },
+        "year2026": {
+          "signals": 74,
+          "trades": 52,
+          "wins": 45,
+          "endUsdt": 205.75,
+          "returnPct": 178.05,
+          "maxDdPct": 34.6
+        }
+      }
+    },
+    "breakout20": {
+      "1": {
+        "older": {
+          "signals": 1264,
+          "trades": 540,
+          "wins": 261,
+          "endUsdt": 13.96,
+          "returnPct": -81.13,
+          "maxDdPct": 89.02
+        },
+        "year2026": {
+          "signals": 458,
+          "trades": 210,
+          "wins": 110,
+          "endUsdt": 41.5,
+          "returnPct": -43.92,
+          "maxDdPct": 47.25
+        }
+      },
+      "2": {
+        "older": {
+          "signals": 1264,
+          "trades": 494,
+          "wins": 232,
+          "endUsdt": 0.5,
+          "returnPct": -99.33,
+          "maxDdPct": 99.47
+        },
+        "year2026": {
+          "signals": 458,
+          "trades": 210,
+          "wins": 110,
+          "endUsdt": 15.62,
+          "returnPct": -78.89,
+          "maxDdPct": 81.18
+        }
+      },
+      "3": {
+        "older": {
+          "signals": 1264,
+          "trades": 292,
+          "wins": 132,
+          "endUsdt": 0.49,
+          "returnPct": -99.33,
+          "maxDdPct": 99.49
+        },
+        "year2026": {
+          "signals": 458,
+          "trades": 210,
+          "wins": 110,
+          "endUsdt": 5.5,
+          "returnPct": -92.56,
+          "maxDdPct": 93.72
+        }
+      }
+    },
+    "ema50Reclaim": {
+      "1": {
+        "older": {
+          "signals": 979,
+          "trades": 484,
+          "wins": 243,
+          "endUsdt": 6.6,
+          "returnPct": -91.08,
+          "maxDdPct": 92.83
+        },
+        "year2026": {
+          "signals": 399,
+          "trades": 195,
+          "wins": 100,
+          "endUsdt": 21.67,
+          "returnPct": -70.71,
+          "maxDdPct": 72.11
+        }
+      },
+      "2": {
+        "older": {
+          "signals": 979,
+          "trades": 352,
+          "wins": 165,
+          "endUsdt": 0.49,
+          "returnPct": -99.34,
+          "maxDdPct": 99.36
+        },
+        "year2026": {
+          "signals": 399,
+          "trades": 195,
+          "wins": 100,
+          "endUsdt": 4.56,
+          "returnPct": -93.84,
+          "maxDdPct": 94.38
+        }
+      },
+      "3": {
+        "older": {
+          "signals": 979,
+          "trades": 268,
+          "wins": 132,
+          "endUsdt": 0.49,
+          "returnPct": -99.34,
+          "maxDdPct": 99.37
+        },
+        "year2026": {
+          "signals": 399,
+          "trades": 195,
+          "wins": 100,
+          "endUsdt": 0.94,
+          "returnPct": -98.73,
+          "maxDdPct": 98.89
+        }
+      }
+    }
+  }
+}

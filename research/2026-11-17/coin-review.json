@@ -1,0 +1,1039 @@
+{
+  "generatedAt": "2026-11-17T14:04:15.747Z",
+  "eligibilityCheckedAt": "2026-11-17T14:01:28.8942137Z",
+  "sourceCache": "C:/Users/nima1/AppData/Local/Temp/nobitex-research-20261115",
+  "cacheEnd": "2026-11-14T21:30:00.000Z",
+  "splitAt": "2026-08-01T00:00:00.000Z",
+  "startUsdt": 74,
+  "lev": 5,
+  "method": "Existing dip + Rally Short replay, one wallet/one position, fees and margin interest, no live filters or trained exit selector",
+  "watch": [
+    "ETHUSDT",
+    "GRAMUSDT",
+    "DOTUSDT",
+    "XRPUSDT",
+    "XLMUSDT",
+    "ADAUSDT",
+    "SOLUSDT",
+    "ZECUSDT"
+  ],
+  "eligibleCount": 65,
+  "base": {
+    "full": {
+      "signals": 73,
+      "trades": 53,
+      "wins": 47,
+      "end": 308.76,
+      "profitPct": 317.25,
+      "maxDdPct": 54.48
+    },
+    "older": {
+      "signals": 45,
+      "trades": 35,
+      "wins": 31,
+      "end": 188.43,
+      "profitPct": 154.63,
+      "maxDdPct": 54.48
+    },
+    "newer": {
+      "signals": 28,
+      "trades": 18,
+      "wins": 16,
+      "end": 121.26,
+      "profitPct": 63.87,
+      "maxDdPct": 13.04
+    }
+  },
+  "all": {
+    "full": {
+      "signals": 1398,
+      "trades": 427,
+      "wins": 295,
+      "end": 28.53,
+      "profitPct": -61.45,
+      "maxDdPct": 99.94
+    },
+    "older": {
+      "signals": 1010,
+      "trades": 307,
+      "wins": 205,
+      "end": 3.29,
+      "profitPct": -95.56,
+      "maxDdPct": 99.94
+    },
+    "newer": {
+      "signals": 388,
+      "trades": 121,
+      "wins": 90,
+      "end": 636.04,
+      "profitPct": 759.52,
+      "maxDdPct": 78.62
+    }
+  },
+  "coinReview": [
+    {
+      "market": "100K_FLOKIUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 12,
+      "oldDeltaProfitPct": 65.08,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 6,
+      "recentDeltaProfitPct": 0,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "1B_BABYDOGEUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 4,
+      "oldDeltaProfitPct": 25.69,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 2,
+      "recentDeltaProfitPct": 10.97,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 2
+    },
+    {
+      "market": "1K_SHIBUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 5,
+      "oldDeltaProfitPct": -50.58,
+      "oldDeltaDdPct": 1.88,
+      "oldDeltaTrades": 0,
+      "recentDeltaProfitPct": 0,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "1M_PEPEUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 5,
+      "oldDeltaProfitPct": 0,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 0,
+      "recentDeltaProfitPct": 12.43,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "AAVEUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 8,
+      "oldDeltaProfitPct": 25.96,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 2,
+      "recentDeltaProfitPct": 0.46,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "ADAUSDT",
+      "inWatch": true,
+      "bars": 8759,
+      "signals": 6,
+      "oldDeltaProfitPct": -12.57,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": -1,
+      "recentDeltaProfitPct": -13.95,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": -1
+    },
+    {
+      "market": "API3USDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 61,
+      "oldDeltaProfitPct": 230.71,
+      "oldDeltaDdPct": 5.11,
+      "oldDeltaTrades": 33,
+      "recentDeltaProfitPct": 64.41,
+      "recentDeltaDdPct": 12.59,
+      "recentDeltaTrades": 16
+    },
+    {
+      "market": "APTUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 9,
+      "oldDeltaProfitPct": 51.68,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 6,
+      "recentDeltaProfitPct": -49.91,
+      "recentDeltaDdPct": 22.45,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "ARBUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 11,
+      "oldDeltaProfitPct": 37.82,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 5,
+      "recentDeltaProfitPct": -107.16,
+      "recentDeltaDdPct": 42.44,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "ASTERUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 4,
+      "oldDeltaProfitPct": 14.15,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 2,
+      "recentDeltaProfitPct": 0,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "ATOMUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 7,
+      "oldDeltaProfitPct": -28.87,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 3,
+      "recentDeltaProfitPct": 10.35,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "AUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 32,
+      "oldDeltaProfitPct": -48.82,
+      "oldDeltaDdPct": 11.14,
+      "oldDeltaTrades": 21,
+      "recentDeltaProfitPct": 50.59,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 6
+    },
+    {
+      "market": "AVAXUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 7,
+      "oldDeltaProfitPct": -14.54,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 2,
+      "recentDeltaProfitPct": 14.47,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "AXSUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 28,
+      "oldDeltaProfitPct": -224.83,
+      "oldDeltaDdPct": 39.12,
+      "oldDeltaTrades": 15,
+      "recentDeltaProfitPct": -50.53,
+      "recentDeltaDdPct": 20.61,
+      "recentDeltaTrades": 7
+    },
+    {
+      "market": "BANKUSDT",
+      "inWatch": false,
+      "bars": 2988,
+      "signals": 2,
+      "oldDeltaProfitPct": 0,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 0,
+      "recentDeltaProfitPct": 3.64,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "BCHUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 9,
+      "oldDeltaProfitPct": -10.32,
+      "oldDeltaDdPct": 1.11,
+      "oldDeltaTrades": 6,
+      "recentDeltaProfitPct": -43.32,
+      "recentDeltaDdPct": 1.17,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "BICOUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 83,
+      "oldDeltaProfitPct": -198.73,
+      "oldDeltaDdPct": 42.85,
+      "oldDeltaTrades": 61,
+      "recentDeltaProfitPct": 427.15,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 5
+    },
+    {
+      "market": "BNBUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 4,
+      "oldDeltaProfitPct": 4.48,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 1,
+      "recentDeltaProfitPct": 0,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "BTCUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 9,
+      "oldDeltaProfitPct": -0.38,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 1,
+      "recentDeltaProfitPct": 1.86,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "CAKEUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 12,
+      "oldDeltaProfitPct": -18.29,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 2,
+      "recentDeltaProfitPct": -44.14,
+      "recentDeltaDdPct": 24.39,
+      "recentDeltaTrades": 2
+    },
+    {
+      "market": "CHZUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 7,
+      "oldDeltaProfitPct": 54.26,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 3,
+      "recentDeltaProfitPct": -6.52,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "CRVUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 19,
+      "oldDeltaProfitPct": 107.58,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 11,
+      "recentDeltaProfitPct": -15.12,
+      "recentDeltaDdPct": 5.87,
+      "recentDeltaTrades": 6
+    },
+    {
+      "market": "CVXUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 39,
+      "oldDeltaProfitPct": 19.12,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 26,
+      "recentDeltaProfitPct": -0.28,
+      "recentDeltaDdPct": 6.91,
+      "recentDeltaTrades": 7
+    },
+    {
+      "market": "DASHUSDT",
+      "inWatch": false,
+      "bars": 5173,
+      "signals": 15,
+      "oldDeltaProfitPct": 10.36,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 1,
+      "recentDeltaProfitPct": -106.84,
+      "recentDeltaDdPct": 39.51,
+      "recentDeltaTrades": 5
+    },
+    {
+      "market": "DEXEUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 42,
+      "oldDeltaProfitPct": 57.29,
+      "oldDeltaDdPct": 16.05,
+      "oldDeltaTrades": 33,
+      "recentDeltaProfitPct": 25,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 2
+    },
+    {
+      "market": "DOGEUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 6,
+      "oldDeltaProfitPct": -85.12,
+      "oldDeltaDdPct": 6.55,
+      "oldDeltaTrades": 2,
+      "recentDeltaProfitPct": 0,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "DOGSUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 7,
+      "oldDeltaProfitPct": -182.38,
+      "oldDeltaDdPct": 30.69,
+      "oldDeltaTrades": 3,
+      "recentDeltaProfitPct": -55.99,
+      "recentDeltaDdPct": 28.53,
+      "recentDeltaTrades": 2
+    },
+    {
+      "market": "DOTUSDT",
+      "inWatch": true,
+      "bars": 8759,
+      "signals": 2,
+      "oldDeltaProfitPct": -4.58,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": -1,
+      "recentDeltaProfitPct": 20.74,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": -1
+    },
+    {
+      "market": "DYDXUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 13,
+      "oldDeltaProfitPct": -18.1,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 5,
+      "recentDeltaProfitPct": 16.13,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 4
+    },
+    {
+      "market": "ENAUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 11,
+      "oldDeltaProfitPct": 35.97,
+      "oldDeltaDdPct": 4.17,
+      "oldDeltaTrades": 7,
+      "recentDeltaProfitPct": 8.31,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "ENSUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 92,
+      "oldDeltaProfitPct": -145.74,
+      "oldDeltaDdPct": 9.02,
+      "oldDeltaTrades": 48,
+      "recentDeltaProfitPct": 30.42,
+      "recentDeltaDdPct": 21.45,
+      "recentDeltaTrades": 27
+    },
+    {
+      "market": "ETCUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 20,
+      "oldDeltaProfitPct": 5.2,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 7,
+      "recentDeltaProfitPct": -12.43,
+      "recentDeltaDdPct": 4.62,
+      "recentDeltaTrades": 5
+    },
+    {
+      "market": "ETHUSDT",
+      "inWatch": true,
+      "bars": 8759,
+      "signals": 13,
+      "oldDeltaProfitPct": -31.27,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": -3,
+      "recentDeltaProfitPct": -0.37,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": -3
+    },
+    {
+      "market": "FILUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 6,
+      "oldDeltaProfitPct": -14.06,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 1,
+      "recentDeltaProfitPct": -51.7,
+      "recentDeltaDdPct": 23.36,
+      "recentDeltaTrades": 2
+    },
+    {
+      "market": "GMTUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 28,
+      "oldDeltaProfitPct": -51.79,
+      "oldDeltaDdPct": 1.94,
+      "oldDeltaTrades": 12,
+      "recentDeltaProfitPct": -54.61,
+      "recentDeltaDdPct": 10.47,
+      "recentDeltaTrades": 9
+    },
+    {
+      "market": "GRAMUSDT",
+      "inWatch": true,
+      "bars": 8759,
+      "signals": 9,
+      "oldDeltaProfitPct": -60.15,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": -3,
+      "recentDeltaProfitPct": 14.41,
+      "recentDeltaDdPct": -1.8,
+      "recentDeltaTrades": -3
+    },
+    {
+      "market": "HBARUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 10,
+      "oldDeltaProfitPct": -23.25,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 6,
+      "recentDeltaProfitPct": 33.55,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 3
+    },
+    {
+      "market": "HMSTRUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 13,
+      "oldDeltaProfitPct": -223.33,
+      "oldDeltaDdPct": 35.52,
+      "oldDeltaTrades": 9,
+      "recentDeltaProfitPct": -15.95,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "HYPEUSDT",
+      "inWatch": false,
+      "bars": 7709,
+      "signals": 10,
+      "oldDeltaProfitPct": 171.78,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 9,
+      "recentDeltaProfitPct": 0,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "LDOUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 28,
+      "oldDeltaProfitPct": -43.47,
+      "oldDeltaDdPct": 0.16,
+      "oldDeltaTrades": 16,
+      "recentDeltaProfitPct": 7.97,
+      "recentDeltaDdPct": 7.93,
+      "recentDeltaTrades": 6
+    },
+    {
+      "market": "LINKUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 8,
+      "oldDeltaProfitPct": 6.28,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 2,
+      "recentDeltaProfitPct": 0,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "LTCUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 2,
+      "oldDeltaProfitPct": 2.43,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 1,
+      "recentDeltaProfitPct": 0,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "MAGICUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 29,
+      "oldDeltaProfitPct": 148.21,
+      "oldDeltaDdPct": -2.28,
+      "oldDeltaTrades": 21,
+      "recentDeltaProfitPct": 77.49,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 5
+    },
+    {
+      "market": "NEARUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 11,
+      "oldDeltaProfitPct": -42.22,
+      "oldDeltaDdPct": 1.36,
+      "oldDeltaTrades": 7,
+      "recentDeltaProfitPct": 48.38,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 2
+    },
+    {
+      "market": "NOTUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 8,
+      "oldDeltaProfitPct": 24.46,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 5,
+      "recentDeltaProfitPct": 12.54,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "ONDOUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 15,
+      "oldDeltaProfitPct": 106.23,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 10,
+      "recentDeltaProfitPct": -14.93,
+      "recentDeltaDdPct": 7.92,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "PENDLEUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 79,
+      "oldDeltaProfitPct": 166.17,
+      "oldDeltaDdPct": 7.33,
+      "oldDeltaTrades": 53,
+      "recentDeltaProfitPct": 67.96,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 11
+    },
+    {
+      "market": "POLUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 7,
+      "oldDeltaProfitPct": -3.49,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 2,
+      "recentDeltaProfitPct": 14.13,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "PUMPUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 9,
+      "oldDeltaProfitPct": 105.27,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 5,
+      "recentDeltaProfitPct": -55.32,
+      "recentDeltaDdPct": 26.59,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "RENDERUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 12,
+      "oldDeltaProfitPct": -0.59,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 8,
+      "recentDeltaProfitPct": 12.72,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "SKYUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 99,
+      "oldDeltaProfitPct": -150.19,
+      "oldDeltaDdPct": 18.52,
+      "oldDeltaTrades": 64,
+      "recentDeltaProfitPct": -82.42,
+      "recentDeltaDdPct": 29.64,
+      "recentDeltaTrades": 23
+    },
+    {
+      "market": "SLPUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 33,
+      "oldDeltaProfitPct": 5.47,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 18,
+      "recentDeltaProfitPct": -33.93,
+      "recentDeltaDdPct": 1.74,
+      "recentDeltaTrades": 7
+    },
+    {
+      "market": "SOLUSDT",
+      "inWatch": true,
+      "bars": 8759,
+      "signals": 15,
+      "oldDeltaProfitPct": 29.66,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": -5,
+      "recentDeltaProfitPct": 4.54,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "SUIUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 6,
+      "oldDeltaProfitPct": 19.53,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 2,
+      "recentDeltaProfitPct": 16.32,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "SUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 11,
+      "oldDeltaProfitPct": -66,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 8,
+      "recentDeltaProfitPct": -9.45,
+      "recentDeltaDdPct": 8.23,
+      "recentDeltaTrades": 2
+    },
+    {
+      "market": "TRXUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 5,
+      "oldDeltaProfitPct": -55.47,
+      "oldDeltaDdPct": 9.91,
+      "oldDeltaTrades": 2,
+      "recentDeltaProfitPct": -4.61,
+      "recentDeltaDdPct": 3.47,
+      "recentDeltaTrades": 2
+    },
+    {
+      "market": "TUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 91,
+      "oldDeltaProfitPct": 6.41,
+      "oldDeltaDdPct": 3.12,
+      "oldDeltaTrades": 66,
+      "recentDeltaProfitPct": 37.52,
+      "recentDeltaDdPct": 5.99,
+      "recentDeltaTrades": 12
+    },
+    {
+      "market": "UNIUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 9,
+      "oldDeltaProfitPct": 30.36,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 2,
+      "recentDeltaProfitPct": -49.03,
+      "recentDeltaDdPct": 21.68,
+      "recentDeltaTrades": 1
+    },
+    {
+      "market": "WLDUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 13,
+      "oldDeltaProfitPct": -104.29,
+      "oldDeltaDdPct": 21.29,
+      "oldDeltaTrades": 6,
+      "recentDeltaProfitPct": 65.15,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 4
+    },
+    {
+      "market": "WUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 89,
+      "oldDeltaProfitPct": 489.94,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 53,
+      "recentDeltaProfitPct": 72.22,
+      "recentDeltaDdPct": 9.53,
+      "recentDeltaTrades": 16
+    },
+    {
+      "market": "XAUTUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 3,
+      "oldDeltaProfitPct": 0,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": 0,
+      "recentDeltaProfitPct": -14.13,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 2
+    },
+    {
+      "market": "XLMUSDT",
+      "inWatch": true,
+      "bars": 8759,
+      "signals": 7,
+      "oldDeltaProfitPct": -86.85,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": -5,
+      "recentDeltaProfitPct": 0,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "XRPUSDT",
+      "inWatch": true,
+      "bars": 8759,
+      "signals": 5,
+      "oldDeltaProfitPct": -55.7,
+      "oldDeltaDdPct": 0,
+      "oldDeltaTrades": -1,
+      "recentDeltaProfitPct": 0,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": 0
+    },
+    {
+      "market": "ZECUSDT",
+      "inWatch": true,
+      "bars": 8759,
+      "signals": 16,
+      "oldDeltaProfitPct": 105,
+      "oldDeltaDdPct": -41.84,
+      "oldDeltaTrades": -7,
+      "recentDeltaProfitPct": -43.79,
+      "recentDeltaDdPct": 0,
+      "recentDeltaTrades": -4
+    },
+    {
+      "market": "ZRXUSDT",
+      "inWatch": false,
+      "bars": 8759,
+      "signals": 108,
+      "oldDeltaProfitPct": 9.69,
+      "oldDeltaDdPct": 1.44,
+      "oldDeltaTrades": 63,
+      "recentDeltaProfitPct": 53.87,
+      "recentDeltaDdPct": 4.88,
+      "recentDeltaTrades": 24
+    }
+  ],
+  "combos": {
+    "base": {
+      "full": {
+        "signals": 73,
+        "trades": 53,
+        "wins": 47,
+        "end": 308.76,
+        "profitPct": 317.25,
+        "maxDdPct": 54.48
+      },
+      "older": {
+        "signals": 45,
+        "trades": 35,
+        "wins": 31,
+        "end": 188.43,
+        "profitPct": 154.63,
+        "maxDdPct": 54.48
+      },
+      "newer": {
+        "signals": 28,
+        "trades": 18,
+        "wins": 16,
+        "end": 121.26,
+        "profitPct": 63.87,
+        "maxDdPct": 13.04
+      }
+    },
+    "withoutSOL": {
+      "full": {
+        "signals": 58,
+        "trades": 48,
+        "wins": 43,
+        "end": 354.29,
+        "profitPct": 378.77,
+        "maxDdPct": 54.48
+      },
+      "older": {
+        "signals": 35,
+        "trades": 30,
+        "wins": 27,
+        "end": 210.38,
+        "profitPct": 184.29,
+        "maxDdPct": 54.48
+      },
+      "newer": {
+        "signals": 23,
+        "trades": 18,
+        "wins": 16,
+        "end": 124.62,
+        "profitPct": 68.41,
+        "maxDdPct": 13.04
+      }
+    },
+    "withAAVE": {
+      "full": {
+        "signals": 81,
+        "trades": 56,
+        "wins": 50,
+        "end": 341.21,
+        "profitPct": 361.1,
+        "maxDdPct": 54.48
+      },
+      "older": {
+        "signals": 47,
+        "trades": 37,
+        "wins": 33,
+        "end": 207.64,
+        "profitPct": 180.59,
+        "maxDdPct": 54.48
+      },
+      "newer": {
+        "signals": 34,
+        "trades": 19,
+        "wins": 17,
+        "end": 121.6,
+        "profitPct": 64.33,
+        "maxDdPct": 13.04
+      }
+    },
+    "withSUI": {
+      "full": {
+        "signals": 79,
+        "trades": 56,
+        "wins": 50,
+        "end": 365.57,
+        "profitPct": 394.01,
+        "maxDdPct": 54.48
+      },
+      "older": {
+        "signals": 49,
+        "trades": 37,
+        "wins": 33,
+        "end": 202.88,
+        "profitPct": 174.16,
+        "maxDdPct": 54.48
+      },
+      "newer": {
+        "signals": 30,
+        "trades": 19,
+        "wins": 17,
+        "end": 133.34,
+        "profitPct": 80.19,
+        "maxDdPct": 13.04
+      }
+    },
+    "withAAVEandSUI": {
+      "full": {
+        "signals": 87,
+        "trades": 59,
+        "wins": 53,
+        "end": 403.98,
+        "profitPct": 445.92,
+        "maxDdPct": 54.48
+      },
+      "older": {
+        "signals": 51,
+        "trades": 39,
+        "wins": 35,
+        "end": 223.57,
+        "profitPct": 202.11,
+        "maxDdPct": 54.48
+      },
+      "newer": {
+        "signals": 36,
+        "trades": 20,
+        "wins": 18,
+        "end": 133.72,
+        "profitPct": 80.7,
+        "maxDdPct": 13.04
+      }
+    },
+    "withoutSOLwithAAVEandSUI": {
+      "full": {
+        "signals": 72,
+        "trades": 54,
+        "wins": 49,
+        "end": 463.54,
+        "profitPct": 526.41,
+        "maxDdPct": 54.48
+      },
+      "older": {
+        "signals": 41,
+        "trades": 34,
+        "wins": 31,
+        "end": 249.61,
+        "profitPct": 237.31,
+        "maxDdPct": 54.48
+      },
+      "newer": {
+        "signals": 31,
+        "trades": 20,
+        "wins": 18,
+        "end": 137.42,
+        "profitPct": 85.71,
+        "maxDdPct": 13.04
+      }
+    },
+    "withMAGIC": {
+      "full": {
+        "signals": 102,
+        "trades": 79,
+        "wins": 66,
+        "end": 719.5,
+        "profitPct": 872.3,
+        "maxDdPct": 52.2
+      },
+      "older": {
+        "signals": 68,
+        "trades": 56,
+        "wins": 46,
+        "end": 298.1,
+        "profitPct": 302.84,
+        "maxDdPct": 52.2
+      },
+      "newer": {
+        "signals": 34,
+        "trades": 23,
+        "wins": 20,
+        "end": 178.61,
+        "profitPct": 141.36,
+        "maxDdPct": 13.04
+      }
+    }
+  }
+}

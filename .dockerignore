@@ -1,0 +1,11 @@
+node_modules
+nobitex-panel.db
+nobitex-panel.db-wal
+nobitex-panel.db-shm
+.env
+.git
+.gitignore
+backups
+logs
+data
+*.log

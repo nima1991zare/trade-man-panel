@@ -1,0 +1,460 @@
+{
+  "checkedAtUtc": "2026-11-17T14:08:55.9084886Z",
+  "rows": [
+    {
+      "market": "100K_FLOKIUSDT",
+      "open": true,
+      "volumeUsdt": 3489.2175837941,
+      "spreadPct": 0.6836,
+      "passesStaticGate": false
+    },
+    {
+      "market": "1B_BABYDOGEUSDT",
+      "open": true,
+      "volumeUsdt": 2724.57017598,
+      "spreadPct": 1.9011,
+      "passesStaticGate": false
+    },
+    {
+      "market": "1K_SHIBUSDT",
+      "open": true,
+      "volumeUsdt": 16698.6765794015,
+      "spreadPct": 0.3899,
+      "passesStaticGate": true
+    },
+    {
+      "market": "1M_PEPEUSDT",
+      "open": true,
+      "volumeUsdt": 50768.1661804978,
+      "spreadPct": 0.3302,
+      "passesStaticGate": true
+    },
+    {
+      "market": "AAVEUSDT",
+      "open": true,
+      "volumeUsdt": 85491.8548589652,
+      "spreadPct": 0.3628,
+      "passesStaticGate": true
+    },
+    {
+      "market": "ADAUSDT",
+      "open": true,
+      "volumeUsdt": 42919.8157005322,
+      "spreadPct": 0.3219,
+      "passesStaticGate": true
+    },
+    {
+      "market": "API3USDT",
+      "open": true,
+      "volumeUsdt": 44.6197852,
+      "spreadPct": 1.0008,
+      "passesStaticGate": false
+    },
+    {
+      "market": "APTUSDT",
+      "open": true,
+      "volumeUsdt": 3557.488858991,
+      "spreadPct": 0.3516,
+      "passesStaticGate": false
+    },
+    {
+      "market": "ARBUSDT",
+      "open": true,
+      "volumeUsdt": 10524.6821493063,
+      "spreadPct": 0.3801,
+      "passesStaticGate": true
+    },
+    {
+      "market": "ASTERUSDT",
+      "open": true,
+      "volumeUsdt": 72760.6051816118,
+      "spreadPct": 0.3828,
+      "passesStaticGate": true
+    },
+    {
+      "market": "ATOMUSDT",
+      "open": true,
+      "volumeUsdt": 7480.0677555931,
+      "spreadPct": 0.2256,
+      "passesStaticGate": false
+    },
+    {
+      "market": "AUSDT",
+      "open": true,
+      "volumeUsdt": 1222.043512,
+      "spreadPct": 1.0212,
+      "passesStaticGate": false
+    },
+    {
+      "market": "AVAXUSDT",
+      "open": true,
+      "volumeUsdt": 12380.7681944879,
+      "spreadPct": 0.2203,
+      "passesStaticGate": true
+    },
+    {
+      "market": "AXSUSDT",
+      "open": true,
+      "volumeUsdt": 179.4388337439,
+      "spreadPct": 0.578,
+      "passesStaticGate": false
+    },
+    {
+      "market": "BANKUSDT",
+      "open": true,
+      "volumeUsdt": 1646.9240608293,
+      "spreadPct": 0.3123,
+      "passesStaticGate": false
+    },
+    {
+      "market": "BCHUSDT",
+      "open": true,
+      "volumeUsdt": 2844.1602292433,
+      "spreadPct": 0.3877,
+      "passesStaticGate": false
+    },
+    {
+      "market": "BICOUSDT",
+      "open": true,
+      "volumeUsdt": 58075.6003097002,
+      "spreadPct": 0.5076,
+      "passesStaticGate": false
+    },
+    {
+      "market": "BNBUSDT",
+      "open": true,
+      "volumeUsdt": 42025.96608174,
+      "spreadPct": 0.287,
+      "passesStaticGate": true
+    },
+    {
+      "market": "BTCUSDT",
+      "open": true,
+      "volumeUsdt": 930187.4865261872,
+      "spreadPct": 0.1864,
+      "passesStaticGate": true
+    },
+    {
+      "market": "CAKEUSDT",
+      "open": true,
+      "volumeUsdt": 5257.1754765249,
+      "spreadPct": 0.7846,
+      "passesStaticGate": false
+    },
+    {
+      "market": "CHZUSDT",
+      "open": true,
+      "volumeUsdt": 2453.3435404673,
+      "spreadPct": 0.4082,
+      "passesStaticGate": false
+    },
+    {
+      "market": "CRVUSDT",
+      "open": true,
+      "volumeUsdt": 1274.6285020379,
+      "spreadPct": 1.1959,
+      "passesStaticGate": false
+    },
+    {
+      "market": "CVXUSDT",
+      "open": true,
+      "volumeUsdt": 622.5643829241,
+      "spreadPct": 0.6385,
+      "passesStaticGate": false
+    },
+    {
+      "market": "DASHUSDT",
+      "open": true,
+      "volumeUsdt": 2681.647862533,
+      "spreadPct": 0.5735,
+      "passesStaticGate": false
+    },
+    {
+      "market": "DEXEUSDT",
+      "open": true,
+      "volumeUsdt": 48453.7678338389,
+      "spreadPct": 0.4384,
+      "passesStaticGate": true
+    },
+    {
+      "market": "DOGEUSDT",
+      "open": true,
+      "volumeUsdt": 72436.6529722536,
+      "spreadPct": 0.1231,
+      "passesStaticGate": true
+    },
+    {
+      "market": "DOGSUSDT",
+      "open": true,
+      "volumeUsdt": 20014.003377855,
+      "spreadPct": 0.225,
+      "passesStaticGate": true
+    },
+    {
+      "market": "DOTUSDT",
+      "open": true,
+      "volumeUsdt": 7117.6193425961,
+      "spreadPct": 0.2714,
+      "passesStaticGate": false
+    },
+    {
+      "market": "DYDXUSDT",
+      "open": true,
+      "volumeUsdt": 1689.5854031134,
+      "spreadPct": 0.3661,
+      "passesStaticGate": false
+    },
+    {
+      "market": "ENAUSDT",
+      "open": true,
+      "volumeUsdt": 17541.9185434126,
+      "spreadPct": 0.7676,
+      "passesStaticGate": false
+    },
+    {
+      "market": "ENSUSDT",
+      "open": true,
+      "volumeUsdt": 50.18956,
+      "spreadPct": 0.7643,
+      "passesStaticGate": false
+    },
+    {
+      "market": "ETCUSDT",
+      "open": true,
+      "volumeUsdt": 2213.9991569932,
+      "spreadPct": 0.7458,
+      "passesStaticGate": false
+    },
+    {
+      "market": "ETHUSDT",
+      "open": true,
+      "volumeUsdt": 640593.3811872405,
+      "spreadPct": 0.1732,
+      "passesStaticGate": true
+    },
+    {
+      "market": "FILUSDT",
+      "open": true,
+      "volumeUsdt": 13275.0021600319,
+      "spreadPct": 0.4938,
+      "passesStaticGate": true
+    },
+    {
+      "market": "GMTUSDT",
+      "open": true,
+      "volumeUsdt": 69.49037,
+      "spreadPct": 0.7105,
+      "passesStaticGate": false
+    },
+    {
+      "market": "GRAMUSDT",
+      "open": true,
+      "volumeUsdt": 111849.8348854853,
+      "spreadPct": 0.2892,
+      "passesStaticGate": true
+    },
+    {
+      "market": "HBARUSDT",
+      "open": true,
+      "volumeUsdt": 1390.6723540565,
+      "spreadPct": 0.3634,
+      "passesStaticGate": false
+    },
+    {
+      "market": "HMSTRUSDT",
+      "open": true,
+      "volumeUsdt": 113243.7440101662,
+      "spreadPct": 0.2757,
+      "passesStaticGate": true
+    },
+    {
+      "market": "HYPEUSDT",
+      "open": true,
+      "volumeUsdt": 17478.5202407542,
+      "spreadPct": 0.3543,
+      "passesStaticGate": true
+    },
+    {
+      "market": "LDOUSDT",
+      "open": true,
+      "volumeUsdt": 770.2938942402,
+      "spreadPct": 0.3925,
+      "passesStaticGate": false
+    },
+    {
+      "market": "LINKUSDT",
+      "open": true,
+      "volumeUsdt": 10213.6248559968,
+      "spreadPct": 0.2465,
+      "passesStaticGate": true
+    },
+    {
+      "market": "LTCUSDT",
+      "open": true,
+      "volumeUsdt": 18833.4801566943,
+      "spreadPct": 0.3545,
+      "passesStaticGate": true
+    },
+    {
+      "market": "MAGICUSDT",
+      "open": true,
+      "volumeUsdt": 9487.9283844476,
+      "spreadPct": 0.7054,
+      "passesStaticGate": false
+    },
+    {
+      "market": "NEARUSDT",
+      "open": true,
+      "volumeUsdt": 117781.6964732748,
+      "spreadPct": 0.2158,
+      "passesStaticGate": true
+    },
+    {
+      "market": "NOTUSDT",
+      "open": true,
+      "volumeUsdt": 9135.0776490603,
+      "spreadPct": 0.581,
+      "passesStaticGate": false
+    },
+    {
+      "market": "ONDOUSDT",
+      "open": true,
+      "volumeUsdt": 1704.9702832228,
+      "spreadPct": 1.0602,
+      "passesStaticGate": false
+    },
+    {
+      "market": "PENDLEUSDT",
+      "open": true,
+      "volumeUsdt": 448.8090856072,
+      "spreadPct": 0.6226,
+      "passesStaticGate": false
+    },
+    {
+      "market": "POLUSDT",
+      "open": true,
+      "volumeUsdt": 9953.0754728517,
+      "spreadPct": 0.3652,
+      "passesStaticGate": false
+    },
+    {
+      "market": "PUMPUSDT",
+      "open": true,
+      "volumeUsdt": 24116.4960964862,
+      "spreadPct": 0.4298,
+      "passesStaticGate": true
+    },
+    {
+      "market": "RENDERUSDT",
+      "open": true,
+      "volumeUsdt": 1207.2225162752,
+      "spreadPct": 0.7168,
+      "passesStaticGate": false
+    },
+    {
+      "market": "SKYUSDT",
+      "open": true,
+      "volumeUsdt": 3365.1395885167,
+      "spreadPct": 0.6396,
+      "passesStaticGate": false
+    },
+    {
+      "market": "SLPUSDT",
+      "open": true,
+      "volumeUsdt": 24033.8682417738,
+      "spreadPct": 0.3023,
+      "passesStaticGate": true
+    },
+    {
+      "market": "SOLUSDT",
+      "open": true,
+      "volumeUsdt": 200852.527076981,
+      "spreadPct": 0.1779,
+      "passesStaticGate": true
+    },
+    {
+      "market": "SUIUSDT",
+      "open": true,
+      "volumeUsdt": 43976.4248855503,
+      "spreadPct": 0.5002,
+      "passesStaticGate": false
+    },
+    {
+      "market": "SUSDT",
+      "open": true,
+      "volumeUsdt": 37047.4141750389,
+      "spreadPct": 0.449,
+      "passesStaticGate": true
+    },
+    {
+      "market": "TRXUSDT",
+      "open": true,
+      "volumeUsdt": 59189.8379933943,
+      "spreadPct": 0.5718,
+      "passesStaticGate": false
+    },
+    {
+      "market": "TUSDT",
+      "open": true,
+      "volumeUsdt": 320.2581746,
+      "spreadPct": 2.7497,
+      "passesStaticGate": false
+    },
+    {
+      "market": "UNIUSDT",
+      "open": true,
+      "volumeUsdt": 31340.2119616549,
+      "spreadPct": 0.3331,
+      "passesStaticGate": true
+    },
+    {
+      "market": "WLDUSDT",
+      "open": true,
+      "volumeUsdt": 11903.3633499855,
+      "spreadPct": 0.2959,
+      "passesStaticGate": true
+    },
+    {
+      "market": "WUSDT",
+      "open": true,
+      "volumeUsdt": 568.247085088,
+      "spreadPct": 0.5698,
+      "passesStaticGate": false
+    },
+    {
+      "market": "XAUTUSDT",
+      "open": true,
+      "volumeUsdt": 114001.5021677179,
+      "spreadPct": 0.299,
+      "passesStaticGate": true
+    },
+    {
+      "market": "XLMUSDT",
+      "open": true,
+      "volumeUsdt": 10921.2615108153,
+      "spreadPct": 0.3911,
+      "passesStaticGate": true
+    },
+    {
+      "market": "XRPUSDT",
+      "open": true,
+      "volumeUsdt": 199468.6882910801,
+      "spreadPct": 0.1856,
+      "passesStaticGate": true
+    },
+    {
+      "market": "ZECUSDT",
+      "open": true,
+      "volumeUsdt": 1114215.2149692187,
+      "spreadPct": 0.1546,
+      "passesStaticGate": true
+    },
+    {
+      "market": "ZRXUSDT",
+      "open": true,
+      "volumeUsdt": 1963.0949,
+      "spreadPct": 0.3697,
+      "passesStaticGate": false
+    }
+  ]
+}

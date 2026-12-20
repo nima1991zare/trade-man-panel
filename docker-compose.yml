@@ -1,0 +1,38 @@
+# The panel, 24/7. `docker compose up -d --build` and it restarts itself forever.
+services:
+  panel:
+    build: .
+    image: trade-man-panel
+    container_name: trade-man
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "3000"
+      DB_FILE: /data/nobitex-panel.db
+    ports:
+      # Bind to loopback only when Caddy/nginx runs on the same box (see DEPLOY.md).
+      - "${BIND_ADDR:-127.0.0.1}:3000:3000"
+    volumes:
+      - ./data:/data            # SQLite (WAL) - the only state that must survive
+      - ./backups:/app/backups  # daily DB copies
+      - ./logs:/app/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  # Optional HTTPS front door. Uncomment, put your domain in Caddyfile, open 80/443.
+  # caddy:
+  #   image: caddy:2
+  #   restart: unless-stopped
+  #   ports: ["80:80", "443:443"]
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - caddy_data:/data
+  #     - caddy_config:/config
+  #   depends_on: [panel]
+
+# volumes:
+#   caddy_data:
+#   caddy_config:

@@ -1,0 +1,301 @@
+{
+  "base": {
+    "selection": {
+      "signals": 214,
+      "trades": 146,
+      "end": 4779.22,
+      "profitPct": 6358.41,
+      "maxDdPct": 39.15
+    },
+    "year2026": {
+      "signals": 74,
+      "trades": 52,
+      "end": 273.39,
+      "profitPct": 269.44,
+      "maxDdPct": 54.48
+    },
+    "full": {
+      "signals": 288,
+      "trades": 198,
+      "end": 17656.42,
+      "profitPct": 23760.03,
+      "maxDdPct": 54.48
+    }
+  },
+  "withoutETH": {
+    "selection": {
+      "signals": 171,
+      "trades": 123,
+      "end": 11490.71,
+      "profitPct": 15427.98,
+      "maxDdPct": 33.55
+    },
+    "year2026": {
+      "signals": 60,
+      "trades": 47,
+      "end": 279.8,
+      "profitPct": 278.11,
+      "maxDdPct": 54.48
+    },
+    "full": {
+      "signals": 231,
+      "trades": 170,
+      "end": 43446.98,
+      "profitPct": 58612.13,
+      "maxDdPct": 54.48
+    }
+  },
+  "withoutGRAM": {
+    "selection": {
+      "signals": 192,
+      "trades": 131,
+      "end": 2204.55,
+      "profitPct": 2879.12,
+      "maxDdPct": 39.15
+    },
+    "year2026": {
+      "signals": 65,
+      "trades": 46,
+      "end": 227.18,
+      "profitPct": 207,
+      "maxDdPct": 54.48
+    },
+    "full": {
+      "signals": 257,
+      "trades": 177,
+      "end": 6767.88,
+      "profitPct": 9045.78,
+      "maxDdPct": 54.48
+    }
+  },
+  "withoutDOT": {
+    "selection": {
+      "signals": 196,
+      "trades": 141,
+      "end": 3124.67,
+      "profitPct": 4122.53,
+      "maxDdPct": 39.15
+    },
+    "year2026": {
+      "signals": 72,
+      "trades": 50,
+      "end": 302.46,
+      "profitPct": 308.73,
+      "maxDdPct": 54.48
+    },
+    "full": {
+      "signals": 268,
+      "trades": 191,
+      "end": 12771.6,
+      "profitPct": 17158.92,
+      "maxDdPct": 54.48
+    }
+  },
+  "withoutXRP": {
+    "selection": {
+      "signals": 182,
+      "trades": 133,
+      "end": 5104.11,
+      "profitPct": 6797.45,
+      "maxDdPct": 43.73
+    },
+    "year2026": {
+      "signals": 68,
+      "trades": 51,
+      "end": 217,
+      "profitPct": 193.24,
+      "maxDdPct": 54.48
+    },
+    "full": {
+      "signals": 250,
+      "trades": 184,
+      "end": 14967.44,
+      "profitPct": 20126.27,
+      "maxDdPct": 54.48
+    }
+  },
+  "withoutXLM": {
+    "selection": {
+      "signals": 198,
+      "trades": 143,
+      "end": 4678.82,
+      "profitPct": 6222.73,
+      "maxDdPct": 39.15
+    },
+    "year2026": {
+      "signals": 67,
+      "trades": 47,
+      "end": 180.14,
+      "profitPct": 143.43,
+      "maxDdPct": 54.48
+    },
+    "full": {
+      "signals": 265,
+      "trades": 190,
+      "end": 11389.64,
+      "profitPct": 15291.41,
+      "maxDdPct": 54.48
+    }
+  },
+  "withoutADA": {
+    "selection": {
+      "signals": 190,
+      "trades": 140,
+      "end": 2243.64,
+      "profitPct": 2931.94,
+      "maxDdPct": 39.15
+    },
+    "year2026": {
+      "signals": 68,
+      "trades": 50,
+      "end": 237.77,
+      "profitPct": 221.32,
+      "maxDdPct": 54.48
+    },
+    "full": {
+      "signals": 258,
+      "trades": 190,
+      "end": 7209.16,
+      "profitPct": 9642.11,
+      "maxDdPct": 54.48
+    }
+  },
+  "withoutSOL": {
+    "selection": {
+      "signals": 180,
+      "trades": 127,
+      "end": 1949.18,
+      "profitPct": 2534.03,
+      "maxDdPct": 45.25
+    },
+    "year2026": {
+      "signals": 60,
+      "trades": 48,
+      "end": 318.7,
+      "profitPct": 330.67,
+      "maxDdPct": 54.48
+    },
+    "full": {
+      "signals": 240,
+      "trades": 175,
+      "end": 8394.63,
+      "profitPct": 11244.1,
+      "maxDdPct": 54.48
+    }
+  },
+  "withoutZEC": {
+    "selection": {
+      "signals": 189,
+      "trades": 124,
+      "end": 1191.78,
+      "profitPct": 1510.51,
+      "maxDdPct": 48.38
+    },
+    "year2026": {
+      "signals": 58,
+      "trades": 41,
+      "end": 282.95,
+      "profitPct": 282.36,
+      "maxDdPct": 17.34
+    },
+    "full": {
+      "signals": 247,
+      "trades": 165,
+      "end": 4556.93,
+      "profitPct": 6058.02,
+      "maxDdPct": 50.38
+    }
+  },
+  "withAAVE": {
+    "selection": {
+      "signals": 240,
+      "trades": 154,
+      "end": 2634.74,
+      "profitPct": 3460.46,
+      "maxDdPct": 44.99
+    },
+    "year2026": {
+      "signals": 82,
+      "trades": 55,
+      "end": 302.12,
+      "profitPct": 308.26,
+      "maxDdPct": 54.48
+    },
+    "full": {
+      "signals": 322,
+      "trades": 209,
+      "end": 10756.71,
+      "profitPct": 14436.1,
+      "maxDdPct": 54.48
+    }
+  },
+  "withSUI": {
+    "selection": {
+      "signals": 215,
+      "trades": 146,
+      "end": 5039.84,
+      "profitPct": 6710.59,
+      "maxDdPct": 39.15
+    },
+    "year2026": {
+      "signals": 80,
+      "trades": 55,
+      "end": 323.68,
+      "profitPct": 337.4,
+      "maxDdPct": 54.48
+    },
+    "full": {
+      "signals": 295,
+      "trades": 201,
+      "end": 22044.46,
+      "profitPct": 29689.81,
+      "maxDdPct": 54.48
+    }
+  },
+  "withAAVEandSUI": {
+    "selection": {
+      "signals": 241,
+      "trades": 154,
+      "end": 2778.42,
+      "profitPct": 3654.62,
+      "maxDdPct": 44.99
+    },
+    "year2026": {
+      "signals": 88,
+      "trades": 58,
+      "end": 357.69,
+      "profitPct": 383.37,
+      "maxDdPct": 54.48
+    },
+    "full": {
+      "signals": 329,
+      "trades": 212,
+      "end": 13430,
+      "profitPct": 18048.65,
+      "maxDdPct": 54.48
+    }
+  },
+  "withoutSOLwithAAVEandSUI": {
+    "selection": {
+      "signals": 207,
+      "trades": 135,
+      "end": 1133.17,
+      "profitPct": 1431.3,
+      "maxDdPct": 61.14
+    },
+    "year2026": {
+      "signals": 74,
+      "trades": 54,
+      "end": 416.98,
+      "profitPct": 463.48,
+      "maxDdPct": 54.48
+    },
+    "full": {
+      "signals": 281,
+      "trades": 189,
+      "end": 6385.21,
+      "profitPct": 8528.66,
+      "maxDdPct": 61.14
+    }
+  }
+}

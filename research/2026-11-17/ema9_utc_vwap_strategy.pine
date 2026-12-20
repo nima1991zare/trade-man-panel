@@ -1,0 +1,175 @@
+//@version=6
+strategy("EMA 9 + UTC Session VWAP | research", overlay = true, initial_capital = 10000,
+     currency = currency.USD, pyramiding = 0, default_qty_type = strategy.fixed,
+     commission_type = strategy.commission.percent, commission_value = 0.05,
+     slippage = 2, margin_long = 20, margin_short = 20,
+     process_orders_on_close = false, calc_on_every_tick = false,
+     calc_on_order_fills = false, use_bar_magnifier = true)
+
+// The baseline is a 15-minute USDT perpetual strategy. Change fees/slippage in
+// Strategy Properties for the specific exchange and symbol. Funding is not
+// modeled by TradingView's strategy engine.
+if timeframe.in_seconds(timeframe.period) != 900
+    runtime.error("Apply this strategy to a 15-minute chart.")
+
+int emaLength = input.int(9, "EMA length", minval = 2, maxval = 100)
+int volLength = input.int(20, "Previous-volume SMA length", minval = 2, maxval = 200)
+float volMultiple = input.float(1.2, "Volume multiple", minval = 0.1, maxval = 10, step = 0.1)
+int pivotLength = input.int(3, "Confirmed pivot bars on each side", minval = 2, maxval = 20)
+int atrLength = input.int(14, "ATR length", minval = 2, maxval = 100)
+float atrBuffer = input.float(0.2, "Stop buffer × ATR", minval = 0, maxval = 5, step = 0.1)
+float maxStopPct = input.float(3.0, "Maximum stop distance %", minval = 0.1, maxval = 20, step = 0.1)
+float rewardRisk = input.float(2.0, "Take profit in R", minval = 0.5, maxval = 10, step = 0.5)
+float riskPct = input.float(0.5, "Account risk per trade %", minval = 0.01, maxval = 0.5, step = 0.05)
+float maxLeverage = input.float(5.0, "Maximum notional leverage", minval = 1, maxval = 5, step = 0.5)
+float dailyLossPct = input.float(2.0, "Stop new entries after daily loss %", minval = 0.1, maxval = 20, step = 0.1)
+int maxLossStreak = input.int(3, "Stop new entries after losses in a day", minval = 1, maxval = 20)
+string exitMode = input.string("Fixed R", "Exit mode", options = ["Fixed R", "EMA 9", "VWAP"])
+bool useCandleFilter = input.bool(false, "Experiment: candle-range filter")
+float maxRangeAtr = input.float(2.0, "Maximum signal range × ATR", minval = 0.5, maxval = 10, step = 0.25)
+bool useStructureFilter = input.bool(false, "Experiment: higher-high/higher-low filter")
+bool useOneHourTrend = input.bool(false, "Experiment: confirmed 1H EMA 200 filter")
+int testFrom = input.time(timestamp("01 Nov 2025 00:00 +0000"), "Test start UTC")
+int testTo = input.time(timestamp("01 Nov 2026 00:00 +0000"), "Test end UTC (exclusive)")
+
+// EMA and VWAP use only the fully closed chart bar. VWAP resets at 00:00 UTC,
+// independently of the chart's display timezone and the exchange's timezone.
+float ema9 = ta.ema(close, emaLength)
+int utcDate = year(time, "Etc/UTC") * 10000 + month(time, "Etc/UTC") * 100 + dayofmonth(time, "Etc/UTC")
+bool newUtcDay = na(utcDate[1]) or utcDate != utcDate[1]
+var float cumulativePV = 0.0
+var float cumulativeVolume = 0.0
+float validVolume = na(volume) or volume <= 0 ? 0.0 : volume
+cumulativePV := newUtcDay ? hlc3 * validVolume : cumulativePV + hlc3 * validVolume
+cumulativeVolume := newUtcDay ? validVolume : cumulativeVolume + validVolume
+float vwapUtc = cumulativeVolume > 0 ? cumulativePV / cumulativeVolume : na
+float priorVolumeSma = ta.sma(volume[1], volLength)
+float atr14 = ta.atr(atrLength)
+
+// A pivot on bar i is available only pivotLength bars later. The last confirmed
+// pivot supplies the stop; the optional structure experiment also uses two pivots.
+float pivotLow = ta.pivotlow(low, pivotLength, pivotLength)
+float pivotHigh = ta.pivothigh(high, pivotLength, pivotLength)
+var float lastLow = na
+var float earlierLow = na
+var float lastHigh = na
+var float earlierHigh = na
+if not na(pivotLow)
+    earlierLow := lastLow
+    lastLow := pivotLow
+if not na(pivotHigh)
+    earlierHigh := lastHigh
+    lastHigh := pivotHigh
+bool bullishStructure = not useStructureFilter or (not na(earlierLow) and not na(earlierHigh) and lastLow > earlierLow and lastHigh > earlierHigh and close > lastLow)
+bool bearishStructure = not useStructureFilter or (not na(earlierLow) and not na(earlierHigh) and lastLow < earlierLow and lastHigh < earlierHigh and close < lastHigh)
+
+// Previous completed 1H values prevent the experimental trend filter from
+// changing as the current 1H candle develops.
+[oneHourClose, oneHourEma200] = request.security(syminfo.tickerid, "60", [close[1], ta.ema(close, 200)[1]], lookahead = barmerge.lookahead_on)
+bool bullishContext = not useOneHourTrend or (not na(oneHourEma200) and oneHourClose > oneHourEma200)
+bool bearishContext = not useOneHourTrend or (not na(oneHourEma200) and oneHourClose < oneHourEma200)
+
+// The exact crossover is EMA9 through VWAP. Skip the first bar of a new UTC
+// session, where a VWAP reset could create a mechanical false crossover.
+bool enoughData = not na(ema9) and not na(vwapUtc) and not na(vwapUtc[1]) and not na(atr14) and not na(priorVolumeSma) and priorVolumeSma > 0
+bool volumeConfirmed = enoughData and validVolume > priorVolumeSma * volMultiple
+bool candleConfirmed = not useCandleFilter or (atr14 > 0 and high - low <= maxRangeAtr * atr14)
+bool longSignal = barstate.isconfirmed and not newUtcDay and enoughData and volumeConfirmed and candleConfirmed and ta.crossover(ema9, vwapUtc) and close > ema9 and close > vwapUtc and bullishStructure and bullishContext
+bool shortSignal = barstate.isconfirmed and not newUtcDay and enoughData and volumeConfirmed and candleConfirmed and ta.crossunder(ema9, vwapUtc) and close < ema9 and close < vwapUtc and bearishStructure and bearishContext
+
+// Stop new entries for the rest of the UTC day after either loss limit. Open
+// positions retain their protective stop and target.
+var float dayStartEquity = na
+var int dailyLossStreak = 0
+var int seenClosedTrades = 0
+if newUtcDay or na(dayStartEquity)
+    dayStartEquity := strategy.equity
+    dailyLossStreak := 0
+if strategy.closedtrades > seenClosedTrades
+    for tradeNo = seenClosedTrades to strategy.closedtrades - 1
+        dailyLossStreak := strategy.closedtrades.profit(tradeNo) < 0 ? dailyLossStreak + 1 : 0
+    seenClosedTrades := strategy.closedtrades
+bool dailyHalt = strategy.equity <= dayStartEquity * (1.0 - dailyLossPct / 100.0) or dailyLossStreak >= maxLossStreak
+bool inWindow = time >= testFrom and time < testTo
+
+// Size at the confirmed signal close, because the next bar's opening price is
+// unknowable when the order is sent. A gap can make actual risk differ from
+// 0.5%; the pre-entry stop is never moved farther away.
+var float activeStop = na
+var float activeTarget = na
+bool canEnter = inWindow and not dailyHalt and strategy.position_size == 0 and strategy.equity > 0 and syminfo.pointvalue > 0
+bool placedLong = false
+bool placedShort = false
+if canEnter and longSignal and not na(lastLow)
+    float stop = lastLow - atrBuffer * atr14
+    float distance = close - stop
+    if stop > 0 and distance > 0 and distance / close * 100 <= maxStopPct
+        float riskQty = strategy.equity * riskPct / 100.0 / (distance * syminfo.pointvalue)
+        float capQty = strategy.equity * maxLeverage / (close * syminfo.pointvalue)
+        float quantity = math.min(riskQty, capQty)
+        if quantity > 0
+            activeStop := stop
+            activeTarget := close + rewardRisk * distance
+            strategy.entry("Long", strategy.long, qty = quantity)
+            strategy.exit("Long protection", "Long", stop = activeStop, limit = activeTarget)
+            placedLong := true
+else if canEnter and shortSignal and not na(lastHigh)
+    float stop = lastHigh + atrBuffer * atr14
+    float distance = stop - close
+    if distance > 0 and distance / close * 100 <= maxStopPct
+        float riskQty = strategy.equity * riskPct / 100.0 / (distance * syminfo.pointvalue)
+        float capQty = strategy.equity * maxLeverage / (close * syminfo.pointvalue)
+        float quantity = math.min(riskQty, capQty)
+        if quantity > 0
+            activeStop := stop
+            activeTarget := close - rewardRisk * distance
+            if activeTarget > 0
+                strategy.entry("Short", strategy.short, qty = quantity)
+                strategy.exit("Short protection", "Short", stop = activeStop, limit = activeTarget)
+                placedShort := true
+
+// After the fill, recompute the 2R target from the broker emulator's actual
+// entry average. The initial bracket protects the entry bar until this update.
+if strategy.position_size > 0 and not na(activeStop)
+    float actualRisk = strategy.position_avg_price - activeStop
+    if actualRisk > 0
+        activeTarget := strategy.position_avg_price + rewardRisk * actualRisk
+        strategy.exit("Long protection", "Long", stop = activeStop, limit = activeTarget)
+    if exitMode == "EMA 9" and close < ema9
+        strategy.close("Long", comment = "EMA exit")
+    if exitMode == "VWAP" and close < vwapUtc
+        strategy.close("Long", comment = "VWAP exit")
+if strategy.position_size < 0 and not na(activeStop)
+    float actualRisk = activeStop - strategy.position_avg_price
+    if actualRisk > 0
+        activeTarget := strategy.position_avg_price - rewardRisk * actualRisk
+        strategy.exit("Short protection", "Short", stop = activeStop, limit = activeTarget)
+    if exitMode == "EMA 9" and close > ema9
+        strategy.close("Short", comment = "EMA exit")
+    if exitMode == "VWAP" and close > vwapUtc
+        strategy.close("Short", comment = "VWAP exit")
+if strategy.position_size == 0 and strategy.closedtrades > strategy.closedtrades[1] and not placedLong and not placedShort
+    activeStop := na
+    activeTarget := na
+
+plot(ema9, "EMA", color = color.orange, linewidth = 2)
+plot(vwapUtc, "UTC Session VWAP", color = color.aqua, linewidth = 2)
+plot(strategy.position_size != 0 ? activeStop : na, "Structural stop", color = color.red, style = plot.style_linebr)
+plot(strategy.position_size != 0 ? activeTarget : na, "Target", color = color.lime, style = plot.style_linebr)
+plotshape(placedLong, title = "LONG signal", style = shape.triangleup, location = location.belowbar, color = color.lime, size = size.tiny)
+plotshape(placedShort, title = "SHORT signal", style = shape.triangledown, location = location.abovebar, color = color.red, size = size.tiny)
+
+// Strategy Tester remains the authoritative performance report. This compact
+// table is a quick chart check and does not include unmodeled funding costs.
+var table summary = table.new(position.top_right, 2, 5, border_width = 1)
+if barstate.islast
+    table.cell(summary, 0, 0, "Closed trades")
+    table.cell(summary, 1, 0, str.tostring(strategy.closedtrades))
+    table.cell(summary, 0, 1, "Net P/L")
+    table.cell(summary, 1, 1, str.tostring(strategy.netprofit, "#.##"))
+    table.cell(summary, 0, 2, "Win rate")
+    table.cell(summary, 1, 2, strategy.closedtrades > 0 ? str.tostring(100.0 * strategy.wintrades / strategy.closedtrades, "#.##") + "%" : "n/a")
+    table.cell(summary, 0, 3, "Profit factor")
+    table.cell(summary, 1, 3, strategy.grossloss != 0 ? str.tostring(strategy.grossprofit / math.abs(strategy.grossloss), "#.##") : "n/a")
+    table.cell(summary, 0, 4, "Max DD")
+    table.cell(summary, 1, 4, str.tostring(strategy.max_drawdown_percent, "#.##") + "%")

@@ -1,0 +1,16 @@
+node_modules/
+nobitex-panel.db*
+*.db
+*.db-wal
+*.db-shm
+.env*
+__pycache__/
+*.pyc
+*.log
+backups/
+logs/
+data/
+Caddyfile
+_preview_chrome_profile/
+_preview_edge_profile/
+public/_leverage_preview.html

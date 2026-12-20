@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trade Man · Trading workspace</title>
+<link rel="stylesheet" href="styles.css?v=workspace-redesign-1">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="netBar"></div>
+<div class="bg-orbs"><div class="orb g1"></div><div class="orb g2"></div><div class="orb g3"></div></div>
+
+<!-- LOGIN -->
+<div id="loginView" class="login-wrap">
+  <div class="login-hero">
+    <div class="brand"><div class="logo">T</div><div><h1>Trade Man</h1><small>Nobitex trading workspace</small></div></div>
+    <div class="hero-title">One clear place for <span>every trading decision.</span></div>
+    <p class="hero-sub">Track accounts, review paper signals, compare backtests, and monitor live margin positions from one workspace.</p>
+    <div class="feat-grid">
+      <div class="feat"><b>Account overview</b><p>Spot balances, open orders, and notifications.</p></div>
+      <div class="feat"><b>Paper research</b><p>Watch virtual trades and strategy experiments.</p></div>
+      <div class="feat"><b>Backtest comparison</b><p>Review results, drawdown, and trade history.</p></div>
+      <div class="feat"><b>Live controls</b><p>Account specific strategy, leverage, and safeguards.</p></div>
+    </div>
+  </div>
+  <div class="login-side">
+    <form id="loginForm" class="login-card" autocomplete="off">
+      <span class="hero-kicker">PRIVATE WORKSPACE</span><h2>Welcome back</h2>
+      <p>Sign in to your Trade Man panel.</p>
+      <div class="err" id="loginErr"></div>
+      <div class="field"><label for="liUser">Username</label><input id="liUser" placeholder="admin" required></div>
+      <div class="field"><label for="liPass">Password</label><input id="liPass" type="password" placeholder="••••••" required></div>
+      <button class="btn btn-primary wfull" type="submit">Login →</button>
+      <div class="hint">Use the admin credentials configured on this computer. Each Nobitex account has its own panel login.</div>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appView" class="shell" style="display:none">
+  <aside class="sidebar" id="sidebar">
+    <div class="nav-brand"><div class="logo">T</div><div><b>Trade Man</b><small id="roleLine">user</small></div></div>
+    <nav class="nav" id="mainNav">
+      <div class="nav-group-label">Overview</div>
+      <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+      <button data-page="positions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Positions</button>
+      <button data-page="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5h11M9 12h11M9 19h11"/><circle cx="5" cy="5" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="5" cy="19" r="1.5"/></svg>Orders</button>
+      <button data-page="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>Alerts</button>
+      <div class="nav-group-label">Trading workflow</div>
+      <button data-page="paper" class="research-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Paper Agent</button>
+      <button data-page="backtest" class="research-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.2"/></svg>Backtest</button>
+      <button data-page="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>Live Agent</button>
+      <div class="nav-group-label" id="adminNavHeading">Administration</div>
+      <button data-page="access" id="navAccess"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Access <span class="admin-only-tag">ADMIN</span></button>
+      <button data-page="settings" class="admin-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.2a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.2a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3h.1a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.2a1.7 1.7 0 001 1.5h.1a1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9v.1a1.7 1.7 0 001.5 1h.2a2 2 0 110 4h-.2a1.7 1.7 0 00-1.5 1z"/></svg>Settings</button>
+    </nav>
+    <div class="side-foot">
+      <div class="me-card"><b id="meName">–</b><span id="meSub">–</span></div>
+      <button class="btn btn-ghost wfull btn-sm" id="logoutBtn">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="btn btn-ghost btn-sm" id="menuBtn">☰ Menu</button>
+      <div><div class="topbar-eyebrow">Trading workspace</div><h2 id="pageTitle">Dashboard</h2><div class="sub" id="pageSub">Account overview</div></div>
+      <div class="sp"></div>
+      <span class="pill green" title="Panel connection status"><span class="dot status-dot"></span><span id="liveDot">Live</span></span>
+      <label class="account-picker">Account <select id="acctSelect" class="acct-select" title="Choose account"></select></label>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section id="page-dashboard" class="page show">
+      <div class="page-hero dashboard-hero"><div><span class="hero-kicker">CONTROL CENTER / OVERVIEW</span><h2>Your account at a glance</h2><p>Wallets, orders, alerts, and the path from virtual testing to real trading. Figures below update from the selected account.</p></div><div class="hero-actions"><button type="button" class="btn btn-primary" data-go-page="live">View live agent</button><button type="button" class="btn btn-ghost research-only" data-go-page="backtest">Compare strategies</button></div></div>
+      <div class="dashboard-trading" id="dashTradingSummary" aria-live="polite"><div><small>Live agent</small><b id="dashLiveState">Loading…</b><span id="dashLiveDetail">Selected account</span></div><div><small>Open agent positions</small><b id="dashLiveOpen">–</b><span>Real margin positions</span></div><div class="research-only"><small>Paper wallet</small><b id="dashPaperBalance">–</b><span>Virtual USDT</span></div></div>
+      <div class="section-heading"><span>Account snapshot</span><small>Selected account · spot wallet</small></div>
+      <div class="grid kpi">
+        <div class="card grid-item"><h3>Total money (IRT)</h3><div class="big" id="kpiTotal">–</div><div class="delta up" id="kpiTotalSub">loading…</div></div>
+        <div class="card grid-item"><h3>Spot coins</h3><div class="big" id="kpiCoins">–</div><div class="delta" style="color:var(--muted)" id="kpiCoinsSub">wallets</div></div>
+        <div class="card grid-item"><h3>Open orders</h3><div class="big" id="kpiOrders">–</div><div class="delta" style="color:var(--muted)" id="kpiOrdersSub">active now</div></div>
+        <div class="card grid-item"><h3>Active alerts</h3><div class="big" id="kpiAlerts">–</div><div class="delta" style="color:var(--muted)">we watch for you</div></div>
+      </div>
+      <div class="section-heading"><span>Activity and allocation</span><small>Spot holdings and Telegram updates</small></div>
+      <div class="grid two" style="margin-top:14px">
+        <div class="card grid-item"><h3>Money mix</h3><div class="chart-box"><canvas id="mixChart"></canvas></div><div class="chart-empty" id="chartEmpty" style="display:none"><b>No data yet</b><span id="chartEmptyMsg">Connect your Nobitex API to see real numbers.</span><button class="btn btn-primary btn-sm" id="goAccessBtn" onclick="goAccess()" style="margin-top:10px">Connect API →</button></div><div class="delta" style="color:var(--muted);margin-top:8px" id="connNote"></div></div>
+        <div class="card grid-item"><h3>Last news (Telegram)</h3><div id="notifList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:240px;overflow:auto"></div></div>
+      </div>
+      <div class="section-title"><h3>All positions — fast look</h3><span class="pill" id="dashAcctPill">–</span></div>
+      <div class="card grid-item"><div style="overflow:auto"><table><thead><tr><th>Coin</th><th>Amount</th><th>Value (IRT)</th><th>Status</th></tr></thead><tbody id="dashTable"></tbody></table></div></div>
+      <div class="workflow-strip research-only" aria-label="Strategy review workflow"><div><span>01</span><b>Paper</b><small>Watch virtual trades and lab variants.</small><button type="button" data-go-page="paper">Open Paper</button></div><div><span>02</span><b>Backtest</b><small>Compare returns and drawdowns on history.</small><button type="button" data-go-page="backtest">Open Backtest</button></div><div><span>03</span><b>Live</b><small>Review account controls before any approved change.</small><button type="button" data-go-page="live">Open Live</button></div></div>
+    </section>
+
+    <!-- POSITIONS -->
+    <section id="page-positions" class="page">
+      <div class="page-hero compact-hero"><div><span class="hero-kicker">ACCOUNT / SPOT</span><h2>Positions</h2><p>Explore the selected account's spot balances. This is separate from Trade Man's margin positions.</p></div></div>
+      <div class="toolbar"><label class="toolbar-label">Find a coin <input id="posSearch" placeholder="BTC, ETH…"></label><button class="btn btn-ghost btn-sm" id="refreshPos">Refresh positions</button><span class="pill blue" id="posMode">–</span></div>
+      <div class="grid kpi" id="posCards"></div>
+      <div class="card" style="margin-top:14px"><div style="overflow:auto"><table><thead><tr><th>Coin</th><th>Balance</th><th>Price (IRT)</th><th>Total value</th><th>Share</th></tr></thead><tbody id="posTable"></tbody></table></div></div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="page-orders" class="page">
+      <div class="page-hero compact-hero"><div><span class="hero-kicker">ACCOUNT / SPOT</span><h2>Orders</h2><p>Filter and review exchange orders for the selected account.</p></div></div>
+      <div class="toolbar">
+        <label class="toolbar-label">Order status <select id="orderFilter"><option value="all">All orders</option><option value="Active">Open only</option><option value="Done">Done only</option><option value="Canceled">Canceled only</option></select></label>
+        <button class="btn btn-ghost btn-sm" id="refreshOrders">Refresh orders</button>
+        <span class="pill" id="ordersCount">–</span>
+      </div>
+      <div class="card"><div style="overflow:auto"><table><thead><tr><th>ID</th><th>Market</th><th>Side</th><th>Price</th><th>Amount</th><th>Status</th><th>Time</th></tr></thead><tbody id="ordersTable"></tbody></table></div></div>
+    </section>
+
+    <!-- ALERTS -->
+    <section id="page-alerts" class="page">
+      <div class="page-hero compact-hero"><div><span class="hero-kicker">MONITORING</span><h2>Price alerts</h2><p>Set a price condition and get a Telegram message when the market crosses it.</p></div></div>
+      <div class="grid two">
+        <div class="card"><h3>Make a new alert</h3><p style="color:var(--muted);font-size:13px;margin:4px 0 12px">We check price every minute. If it hits, your Telegram bot talks in easy English.</p>
+          <div class="field"><label>Coin market (like BTCIRT)</label><select id="alSymbol"><option>BTCIRT</option><option>ETHIRT</option><option>USDTIRT</option><option>DOGEIRT</option><option>XRPIRT</option><option>TRXIRT</option></select></div>
+          <div class="row2"><div class="field"><label>When?</label><select id="alCond"><option value="above">Price goes ABOVE</option><option value="below">Price goes BELOW</option></select></div>
+          <div class="field"><label>Price (IRT)</label><input id="alPrice" type="number" placeholder="6000000000"></div></div>
+          <div class="field"><label>Small note (easy words)</label><input id="alNote" placeholder="Good time to check"></div>
+          <button class="btn btn-primary wfull" id="addAlertBtn">+ Add alert — bot will watch</button>
+          <div class="hint" id="alPreview">Bot will say: “Hello! BTCIRT price is now …” — very simple.</div>
+        </div>
+        <div class="card"><h3>Your alerts</h3><div id="alertsList" style="display:flex;flex-direction:column;gap:10px;margin-top:10px"></div></div>
+      </div>
+    </section>
+
+    <!-- ACCESS (admin) -->
+    <section id="page-access" class="page">
+      <div class="page-hero compact-hero"><div><span class="hero-kicker">ADMINISTRATION</span><h2>Accounts and access</h2><p>Manage panel users, exchange connections, and account level actions. Each account keeps its own trading settings.</p></div></div>
+      <div class="toolbar"><button class="btn btn-primary btn-sm" id="openAddAcct">+ Add Nobitex account</button><span class="pill blue">Admin sees all. Users see only self.</span></div>
+      <div class="card"><div style="overflow:auto"><table><thead><tr><th>Account</th><th>Panel login</th><th>Password</th><th>Nobitex API</th><th>Bot token</th><th>Chat ID</th><th>Research pages</th><th>On?</th><th>Do</th></tr></thead><tbody id="accessTable"></tbody></table></div></div>
+      <div class="hint">Each new account = new panel user. Panel tells them on Telegram with easy words: username, password, and every change.</div>
+    </section>
+
+    <!-- PAPER AGENT (test, virtual money) -->
+    <section id="page-paper" class="page">
+      <div class="paper-intro"><div><span class="pill green">Virtual money only</span><h2>Paper Agent</h2><p>Follow the current account's simulated wallet, then compare experimental rules in Paper Lab. Nothing here opens a real position.</p></div><nav class="paper-nav" aria-label="Paper sections"><a href="#paper-wallet">Wallet</a><a href="#paper-signals">Signals</a><a href="#paper-lab">Strategy lab</a><a href="#paper-path">Next steps</a></nav></div>
+      <div class="toolbar paper-toolbar"><span class="pill green" id="paperPill">TEST — virtual money, no real money</span><label for="paperMarket">Inspect coin</label><select id="paperMarket" title="Coin to watch"></select><span class="pill blue" id="paperPrice">–</span><button class="btn btn-ghost btn-sm" id="paperRefresh">Refresh view</button><details class="paper-tools"><summary>Wallet tools</summary><p>Reset starts a new virtual wallet at 50 USDT and affects paper results. Historical rows remain stored.</p><button class="btn btn-ghost btn-sm" id="paperReset">Reset virtual wallet</button></details></div>
+      <div class="card grid-item" id="paperPipe" style="margin-bottom:14px"><div class="pipe-note"><span class="spin"></span> loading agent pipeline…</div></div>
+      <div class="paper-section-head" id="paper-wallet"><div><span class="paper-eyebrow">01 · Simulated account</span><h3>Wallet and open positions</h3><p>One shared virtual wallet uses this account's current rules. Its results are separate from the strategy lab below.</p></div></div>
+      <div class="grid kpi">
+        <div class="card grid-item"><h3>Paper wallet (virtual)</h3><div class="big" id="ppEquity">–</div><div class="delta" id="ppEquitySub" style="color:var(--muted)">–</div></div>
+        <div class="card grid-item"><h3>Paper trades</h3><div class="big" id="ppTrades">–</div><div class="delta" id="ppTradesSub" style="color:var(--muted)">–</div></div>
+        <div class="card grid-item"><h3>Open trade now</h3><div class="big" id="ppOpen" style="font-size:19px">–</div><div class="delta" id="ppOpenSub" style="color:var(--muted)">–</div></div>
+        <div class="card grid-item"><h3>Last scan</h3><div class="big" id="ppScan" style="font-size:19px">–</div><div class="delta" id="ppScanSub" style="color:var(--muted)">–</div></div>
+      </div>
+      <div class="card grid-item" style="margin-top:14px"><h3>Open paper positions</h3><div id="paperOpens" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div></div>
+      <div class="paper-section-head" id="paper-signals"><div><span class="paper-eyebrow">02 · Decision checks</span><h3>Why the agent waits or enters</h3><p>Signals use completed 1 hour candles. Inspect a coin above for its full rule checks.</p></div></div>
+      <div class="card grid-item" style="margin-top:14px"><h3>All watched coins</h3><div id="ppStatus" style="font-size:13px;margin:4px 0 8px"></div>
+        <div style="overflow:auto"><table><thead><tr><th>Coin</th><th>Price</th><th>Trend</th><th>RSI</th><th>Long rule</th><th>Short rule</th><th>Market</th></tr></thead><tbody id="ppWhy"><tr><td colspan=7 style="color:var(--muted)">loading…</td></tr></tbody></table></div></div>
+      <div class="grid two" style="margin-top:14px">
+        <div class="card grid-item"><h3>Paper wallet over time (USDT)</h3><div class="chart-box" style="height:220px"><canvas id="ppChart"></canvas></div><div class="delta" id="ppChartSub" style="color:var(--muted);margin-top:6px"></div></div>
+        <div class="card grid-item"><h3>Activity log · paper and live events</h3><div id="ppActivity" style="font-size:12.5px;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:4px"></div></div>
+      </div>
+      <div class="grid two" style="margin-top:14px">
+        <div class="card grid-item"><h3>Rule checks · <span id="paperStratName">strategy</span></h3><div id="paperLevels" style="font-size:13px;margin-top:8px"></div><div id="paperVotes" style="display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:13px"></div></div>
+        <div class="card grid-item paper-guide"><span class="hero-kicker">READ THE SIGNAL</span><h3>Why the paper agent is waiting or trading</h3><p>The rule checks at left show the current closed-candle decision. Open virtual positions and wallet changes appear above; Paper Lab experiments appear below. A paper signal does not change a live account.</p><a class="btn btn-ghost btn-sm" href="#paper-lab">View strategy experiments ↓</a></div>
+      </div>
+      <div class="card grid-item" style="margin-top:14px"><h3>Brain (Trade Man) — learns from trades + backtests</h3>
+        <div id="brainBox" style="font-size:13px;margin-top:8px;color:var(--muted)">…</div>
+        <div id="trainPipe" style="margin-top:12px"></div>
+        <div class="actions" style="margin-top:10px"><button class="btn btn-ghost btn-sm" id="trainBrainBtn" style="display:none">Train now</button></div>
+      </div>
+      <div class="paper-section-head" id="paper-lab"><div><span class="paper-eyebrow">03 · Parallel experiments</span><h3>Paper Lab</h3><p>Each rule variant tracks its own virtual signals at 1x on eligible coins. These totals are not the account wallet above; compare variants before backtesting.</p></div></div>
+      <div class="card grid-item" style="margin-top:14px"><h3>Strategy experiments · virtual money</h3>
+        <div id="labHead" style="font-size:13px;color:var(--muted);margin:4px 0 10px">loading…</div>
+        <div class="lab-scope-note"><b>Paper totals are not missed Live orders.</b> Lab variants trade independently across every eligible liquid coin at 1x. Live uses only the account's watchlist and enabled strategies, applies wallet, liquidity and safety checks, and currently allows one whole-wallet position at a time.</div>
+        <div style="overflow:auto"><table><thead><tr><th>Variant and rules</th><th>Runs in</th><th>Trades</th><th>Open</th><th>Win %</th><th>Avg / trade</th><th>Total %</th><th>Verdict</th><th></th></tr></thead><tbody id="labBoard"></tbody></table></div>
+        <div id="labBrain" style="font-size:13px;margin-top:10px"></div>
+        <h3 style="margin-top:16px">Coins in the Paper Lab · <span id="labCoinCount">–</span></h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px;font-size:12px"><span class="pill green">LIVE = also traded with real money</span><span class="pill blue">margin = paper only</span><span class="pill">lab-only = not a Nobitex margin coin</span></div>
+        <div style="overflow:auto;max-height:360px"><table><thead><tr><th>Coin</th><th>Type</th><th>24h volume (USDT)</th><th>Lab trades</th><th>Open</th><th>Win %</th><th>Avg / trade</th></tr></thead><tbody id="labCoins"></tbody></table></div>
+        <div class="hint" style="margin-top:4px">Live-rules variant only. Coins appear when their 24h volume is at least 10,000 USDT (checked every 6 h).</div>
+        <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--muted);font-size:13px">Recent lab trades</summary>
+          <div style="overflow:auto;max-height:320px"><table><thead><tr><th>Opened</th><th>Variant</th><th>Coin</th><th>Setup</th><th>Entry</th><th>Target</th><th>Stop</th><th>Result</th><th>Brain guess</th></tr></thead><tbody id="labTrades"></tbody></table></div></details>
+        <div class="hint" style="margin-top:8px">The lab records every qualifying virtual signal on Nobitex USDT coins with at least 10,000 USDT daily volume. Each coin and variant has its own position slot; calculations use 1x and include fees. A promising lab result is a research lead, not permission to change live trading.</div>
+      </div>
+      <div class="paper-section-head" id="paper-path"><div><span class="paper-eyebrow">04 · Review path</span><h3>From paper idea to live choice</h3></div></div>
+      <div class="paper-path"><div><b>1. Stage a Paper Lab strategy</b><p>Review its closed trades and press “Stage to Backtest.” The rules are saved as a separate strategy; current live rules stay as they are.</p></div><div><b>2. Run a standalone Backtest</b><p>Select the staged strategy alone, run it, then review net return, costs, worst drop, missing coins, and recent performance. A complete run with closed trades unlocks the next step.</p><button class="btn btn-ghost btn-sm" id="paperToBacktest">Open Backtest</button></div><div><b>3. Make available, then enable</b><p>In Backtest, an admin chooses which accounts may use the strategy. It appears switched off in those accounts' Live settings. Select an account, set leverage, enable, and save only when ready.</p></div></div>
+      <div class="hint" id="paperHint">Paper = safe test with virtual money. Same strategy and same brain as live. Scans every 5 minutes; open trades are checked every minute at the live price.</div>
+    </section>
+
+    <!-- LIVE AGENT (REAL money) -->
+    <section id="page-live" class="page">
+      <div class="page-hero live-hero"><div><span class="hero-kicker">REAL MONEY / NOBITEX MARGIN</span><h2>Live Agent</h2><p>See what is running, why a trade can open, and the settings for the selected account. Changing a control requires Save; viewing this page changes nothing.</p></div><nav class="hero-jumps" aria-label="Live sections"><a href="#live-overview">Overview</a><a href="#live-rules">Rules</a><a href="#live-positions">Open trades</a><a href="#live-settings">Settings</a><a href="#live-history">History</a></nav></div>
+      <div class="toolbar"><span class="pill red">REAL money · margin</span><select id="liveMarket" title="Coin to watch"></select><span class="pill blue" id="livePrice">–</span><button class="btn btn-ghost btn-sm" id="liveRefresh">Refresh view</button></div>
+      <div class="card grid-item" id="livePipe" style="margin-bottom:14px"><div class="pipe-note"><span class="spin"></span> loading agent pipeline…</div></div>
+      <div class="section-heading" id="live-overview"><span>Account state</span><small>Real margin wallet · selected account</small></div>
+      <div class="card grid-item" id="liveToggleCard" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-color:#ef444466">
+        <button class="switch big-switch" id="liveToggle" title="ON/OFF"></button>
+        <div style="flex:1;min-width:200px"><b id="liveToggleLabel" style="font-size:17px">Agent is OFF</b><div style="color:var(--muted);font-size:13px" id="liveToggleSub">Turn ON to trade real money. You get Telegram news for all moves.</div></div>
+        <span class="pill" id="liveFree">–</span>
+      </div>
+      <div class="grid kpi" style="margin-top:14px">
+        <div class="card grid-item"><h3>Open real trades</h3><div class="big" id="liveBtc">–</div><div class="delta" style="color:var(--muted)" id="liveTotal">–</div></div>
+        <div class="card grid-item"><h3>Setup now</h3><div class="big" id="liveSignal" style="font-size:19px">–</div><div class="delta" style="color:var(--muted)" id="liveConf">–</div></div>
+        <div class="card grid-item"><h3>Today win/loss</h3><div class="big" id="liveDayPnl">–</div><div class="delta" style="color:var(--muted)" id="liveDayPnlSub">day stop at -3%</div></div>
+        <div class="card grid-item"><h3>Agent watches</h3><div class="big" id="liveCoins" style="font-size:19px">–</div><div class="delta" style="color:var(--muted)">coins at once, no limit</div></div>
+      </div>
+      <div class="card grid-item" style="margin-top:14px;display:none" id="lvCard">
+        <h3 style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">Real money — profit &amp; wallet <span class="pill" id="lvPill">–</span></h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px;font-size:13px" id="lvKpis"></div>
+        <div class="grid two" style="gap:14px">
+          <div><div style="font-size:12.5px;color:var(--muted);margin-bottom:4px">Margin wallet over time (USDT · whole wallet, compounding)</div><div class="chart-box" style="height:230px"><canvas id="lvChart"></canvas></div></div>
+          <div><div style="font-size:12.5px;color:var(--muted);margin-bottom:4px">Profit / loss per trade (USDT)</div><div class="chart-box" style="height:230px"><canvas id="lvBars"></canvas></div></div>
+        </div>
+        <div class="delta" id="lvChartSub" style="color:var(--muted);margin-top:8px;white-space:normal">–</div>
+      </div>
+      <div class="section-heading" id="live-rules"><span>Entry decisions</span><small>Completed 1 hour candles · market checks</small></div>
+      <div class="card grid-item" style="margin-top:14px"><h3>All watchlist coins right now · <span id="watchStrat">–</span></h3><div style="overflow:auto"><table><thead><tr><th>Coin</th><th>Price</th><th>Above EMA200</th><th>Above EMA1200</th><th>RSI</th><th>Status</th><th>Short</th><th>Market check</th></tr></thead><tbody id="watchTable"><tr><td colspan=8 style="color:var(--muted)">loading…</td></tr></tbody></table></div></div>
+      <div class="card grid-item" style="margin-top:14px"><h3>Before a position opens — what Trade Man checks · <span id="ckCoin">–</span></h3><div id="liveChecklist" style="font-size:13px;margin-top:8px;color:var(--muted)">loading…</div></div>
+      <div class="card grid-item" id="liveTrackerCard" style="margin-top:14px"><h3>Live vs backtest — is live trading like the test?</h3><div id="trackerBox" style="font-size:13px;color:var(--muted)">loading…</div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" id="pauseBtn">⏸ Pause new live trades</button><span id="pauseInfo" style="font-size:12.5px;color:var(--muted)"></span></div></div>
+      <div class="section-heading" id="live-positions"><span>Open margin positions</span><small>Only positions opened by Trade Man</small></div>
+      <div class="card grid-item" style="margin-top:14px"><h3>Running now (real money)</h3><div id="liveOpens" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-ghost btn-sm" id="forceCloseLive" style="display:none;border-color:#ef4444;color:#fca5a5">Force close agent positions</button><span class="hint" id="forceCloseHint">Closes this account's agent positions at market and pauses new live entries.</span></div></div>
+      <div class="section-heading" id="live-settings"><span>Account trading controls</span><small>Strategy, leverage, shorts, and watched coin</small></div>
+      <div class="card grid-item" id="liveAdminSettingsCard" style="margin-top:14px">
+        <h3>LIVE trade settings — <span id="cfgAcctName" style="color:#4ade80">this account</span></h3>
+        <div class="hint" style="margin:0 0 10px">These settings are <b>per account</b>. Pick an account in the top-right menu to change its leverage, strategy and shorts.</div>
+        <div class="cfg-grid">
+          <div class="field"><label for="cfgMarket">Coin shown in the checklist (the agent checks ALL watchlist coins every 5 min — see the table)</label><select id="cfgMarket"></select></div>
+          <div class="field" style="grid-column:1/-1"><label>LIVE strategies · each account</label><div class="hint">Enable any number. They share one whole-wallet position slot; if several signal together, the first enabled Dip profile below takes the trade. Your currently active strategy stays enabled when this panel is updated.</div><div id="liveStrategyRows" style="display:grid;gap:8px;margin-top:10px"></div></div>
+          <select id="cfgLiveStrat" hidden><option value="auto">auto</option><option value="dip">dip</option><option value="dip_bal">dip_bal</option><option value="dip_wide">dip_wide</option></select><select id="cfgLiveLev" hidden><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select>
+        </div>
+        <div class="field"><label style="display:flex;gap:8px;align-items:flex-start;font-size:13px"><input type="checkbox" id="cfgLiveShorts" style="width:18px;height:18px;margin-top:2px"> <span><b>Enable Rally Short</b> — separate short strategy, with its own leverage above. The short guard can switch it off after losses. <span id="shortInfo" style="color:var(--muted)"></span></span></label></div><div class="hint" id="liveSetHint" style="margin:0 0 8px"></div>
+          <button class="btn btn-primary wfull" id="saveCfg">Save settings</button>
+          <div class="hint" id="liveHint">A+ setups only, judged on closed 1h bars. Day stop −3%, kill switch −30% from the peak. Open trades checked every minute at the live price.</div>
+        </div>
+      <div class="card grid-item" id="liveUserLeverageCard" style="display:none;margin-top:14px"><h3>Your leverage</h3><p class="hint">You can change leverage for strategies the admin has already enabled on your account. Strategy switches, shorts, watchlist, and live on/off are managed by the admin.</p><div id="userLeverageRows" style="display:grid;gap:10px;margin:14px 0"></div><button class="btn btn-primary" id="saveUserLeverage">Save my leverage</button><div class="hint" id="userLeverageStatus" role="status" aria-live="polite"></div></div>
+      <div class="card grid-item leverage-panel" id="coinLeverageCard"><div class="leverage-panel-top"><div><span class="hero-kicker">MARKET EXPOSURE · LIVE AND PAPER</span><h3>Leverage by coin</h3><p>Each coin starts with a 5x cap. A lower strategy or exchange limit still applies. Saving affects future positions on this account.</p></div><div class="leverage-account"><small>SELECTED ACCOUNT</small><b id="coinLevAccount">This account</b></div></div><div class="leverage-source-note">Nobitex advertises 10x for ETH and other selected markets, while its public margin API currently reports 5x for ETH. Live choices follow the API value; Backtest can simulate the advertised range.</div><div id="coinLeverageRows" class="coin-leverage-grid">Loading margin markets…</div><div class="leverage-panel-foot"><span id="coinLeverageStatus" role="status" aria-live="polite">Your saved caps are applied only after you press Save.</span><button class="btn btn-primary" id="saveCoinLeverage">Save coin caps</button></div></div>
+      <div class="section-heading" id="live-history"><span>Trade history</span><small>Closed positions with exchange records</small></div>
+      <div class="card grid-item hist" style="margin-top:14px">
+        <div class="hist-head">
+          <div>
+            <h3>Real history — closed live trades</h3>
+            <div class="hist-sub" id="liveHistSub">loading…</div>
+          </div>
+          <div class="hist-kpis" id="liveHistKpis"></div>
+        </div>
+        <div class="hist-scroll">
+          <table class="hist-table">
+            <thead><tr>
+              <th>Closed</th><th>Trade</th><th>Strategy</th><th>Entry → exit</th><th>Size</th><th>Held</th><th class="ta-r">Profit / loss</th><th>Result</th><th class="ta-r">Proof</th>
+            </tr></thead>
+            <tbody id="liveTrades"><tr><td class="hist-empty" colspan="9">loading…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="hist-foot">Every row is a real margin position on Nobitex. Press <b>🔍</b> to see the exchange's own record — position id, every fill, fees and the wallet before/after. Time shown in Tehran, UTC small.</div>
+      </div>
+    </section>
+
+    <!-- BACKTEST (current strategy on history) -->
+    <section id="page-backtest" class="page">
+      <div class="page-hero backtest-hero"><div><span class="hero-kicker">HISTORICAL RESEARCH</span><h2>Strategy Backtest</h2><p>Choose one or more Nobitex strategies, set leverage and capital, then inspect the shared wallet result, drawdown and individual trades.</p></div><nav class="hero-jumps" aria-label="Backtest sections"><a href="#backtest-controls">Setup</a><a href="#btCompareCard">Compare</a><a href="#btPipe">Progress</a><a href="#btReplayResults">Results</a></nav></div>
+      <div class="section-heading" id="backtest-controls"><span>01 · Configure your test</span><small>Select any number of strategies</small></div>
+      <div class="bt-setup"><div class="bt-setup-head"><div><span class="hero-kicker">STEP 1 · STRATEGIES</span><h3>Choose what to replay</h3><p class="hint">Each checked strategy may enter the same simulated wallet. Set its maximum leverage on the right.</p></div><div class="bt-quick-actions"><button type="button" id="btSelectOne">Auto only</button><button type="button" id="btSelectAll">Select all</button><button type="button" id="btSelectNone">Clear</button><button type="button" id="btLoadLast">Load last run</button></div></div><div id="btStrategyChoices" class="bt-strategy-choices"></div><select id="btStrategy" multiple hidden aria-label="Strategies to test"><option value="auto" selected>Auto</option><option value="dip">Dip</option><option value="dip_bal">Balanced</option><option value="dip_wide">Wide</option><option value="rally_short">Rally Short</option></select>
+      <div class="bt-coin-panel"><div class="bt-coin-head"><div><span class="hero-kicker">STEP 2 · COINS</span><h3>Backtest coins</h3><p>Add a margin coin here, run its backtest, then promote it to Live from this list. Each coin starts with a 5x maximum.</p></div><button type="button" class="btn btn-ghost btn-sm" id="btCoinReset">Set all caps to 5x</button></div><div class="bt-coin-toolbar"><select id="btAddCoinSelect" aria-label="Coin to add to Backtest"></select><button type="button" class="btn btn-ghost btn-sm" id="btAddCoin">Add coin to Backtest</button><span id="btCoinManageStatus" role="status">Live coins stay unchanged until you promote or remove one.</span></div><div id="btCoinLeverageRows" class="bt-coin-grid">Loading Backtest coins…</div><div class="bt-coin-note" id="btCoinNote">The trade uses the lower of its strategy, coin, exchange and Panic Dip limits. Backtest caps do not change Live.</div></div>
+      <div class="bt-runbar"><div class="bt-run-intro"><span class="hero-kicker">READY TO REPLAY</span><b>Run this scenario</b><small>Costs and drawdown appear below.</small></div>
+        <label class="bt-run-field"><span>History period</span><select id="btDays" aria-label="History length" title="History length"><option value="30">30 days</option><option value="90">90 days</option><option value="200" selected>200 days</option><option value="365">1 year</option><option value="730">2 years</option><option value="1100">3 years</option></select></label>
+        <label class="bt-run-field"><span>Starting capital</span><span class="bt-money-field"><input id="btAmount" type="number" min="1" step="0.01" value="100" title="Amount the simulation starts with"><b>USDT</b></span></label>
+        <div class="bt-run-action"><button class="btn btn-primary" id="btRun">▶ Run backtest</button><span class="pill" id="btStatus" role="status" aria-live="polite">–</span></div></div></div>
+      <div class="hint" role="note" style="margin:0 0 14px"><span id="btSelectionHint">Selected strategies replay together in one Nobitex wallet. Live settings stay unchanged.</span></div>
+      <div class="card grid-item" id="btCompareCard" style="margin-bottom:14px"><h3>Selected strategy comparison</h3><p class="hint">Results come from the latest local Nobitex replay. A strategy’s contribution in a combined run is not a standalone return.</p><div id="btSelectedCompare" role="status" aria-live="polite"></div></div>
+        <div class="card grid-item" id="btPromotionCard" style="margin-bottom:14px;display:none"><h3>Manage staged strategies</h3><p class="hint">Run a staged Paper Lab strategy by itself and review its result before making it available. Nima can manage only the Nima account; admin can choose accounts. Availability never starts trading.</p><div id="btPromotionRows"></div></div>
+      <div class="card grid-item" id="btPipe" role="status" aria-live="polite" style="margin-bottom:14px"><div class="pipe-head"><span class="pipe-title">Backtest pipeline</span><span class="pill">ready</span></div><div class="pipe-note">Choose strategies and press Run backtest. Progress will appear here.</div></div>
+      <div class="card grid-item" id="btMissing" style="display:none;margin-bottom:14px;font-size:13px;border-color:#f8717188;color:#fca5a5"></div>
+      <div class="card grid-item" id="btLearn" style="display:none;margin-bottom:14px;font-size:13px;border-color:#22c55e55"></div>
+      <div id="btReplayResults">
+      <div class="grid kpi">
+        <div class="card grid-item"><h3>Trades</h3><div class="big" id="btN">–</div><div class="delta" style="color:var(--muted)" id="btFreq">–</div></div>
+        <div class="card grid-item"><h3>Win rate</h3><div class="big" id="btWin">–</div><div class="delta" style="color:var(--muted)" id="btWinSub">–</div></div>
+        <div class="card grid-item"><h3>Result after fees</h3><div class="big" id="btRet">–</div><div class="delta" style="color:var(--muted)" id="btRetSub">–</div></div>
+        <div class="card grid-item"><h3>Worst drop</h3><div class="big" id="btDd">–</div><div class="delta" style="color:var(--muted)" id="btDdSub">–</div></div>
+      </div>
+      <div class="card grid-item" style="margin-top:14px"><h3>Wallet over time (USDT, compounding)</h3><div class="chart-box" style="height:260px"><canvas id="btChart"></canvas></div><div class="delta" style="color:var(--muted);margin-top:6px;white-space:normal" id="btPeriod"></div></div>
+      <div class="card grid-item" style="margin-top:14px"><h3>Unseen-data check — does it still work on newer data?</h3><div id="btRobust" style="font-size:13px;color:var(--muted)">Run a backtest to see it.</div></div>
+      <div class="grid two" style="margin-top:14px">
+        <div class="card grid-item"><h3>By coin</h3><div style="overflow:auto"><table><thead><tr><th>Coin</th><th>Trades</th><th>Win %</th><th>Profit</th><th>Net R</th></tr></thead><tbody id="btByCoin"></tbody></table></div></div>
+        <div class="card grid-item"><h3>By strategy · setup · exit</h3><div style="overflow:auto"><table><thead><tr><th>Group</th><th>Trades</th><th>Win %</th><th>Profit</th><th>Net R</th></tr></thead><tbody id="btBySide"></tbody></table></div></div>
+      </div>
+      <div class="card grid-item" style="margin-top:14px"><h3>Trades (newest first)</h3><div style="overflow:auto;max-height:380px"><table><thead><tr><th>Time (UTC)</th><th>Coin</th><th>Strategy</th><th>Setup</th><th>Sign</th><th>Entry</th><th>Target</th><th>Stop</th><th>Exit</th><th>Hours</th><th>Size USDT</th><th>Profit USDT</th><th>R</th></tr></thead><tbody id="btTrades"></tbody></table></div></div>
+      <div class="hint" id="btHint">Replays the Dip rules on Nobitex 1h history: closed bars only, one position at a time, 0.13% fee each side. If a candle touches both stop and target, the stop counts (pessimistic). R = win/loss in units of the planned risk. Past results do not promise future ones.</div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="page-settings" class="page">
+      <div class="page-hero compact-hero"><div><span class="hero-kicker">PREFERENCES / ADMIN CONTROLS</span><h2>Settings</h2><p>Manage notifications, your password, and the agent watchlist. Changes here are saved only when you use the relevant Save button.</p></div></div>
+      <div class="grid two">
+        <div class="card"><h3>My Telegram</h3><p style="color:var(--muted);font-size:13px">Bot talks to YOU here. Ask @BotFather for a token, then send a message to your bot and get chat id from @userinfobot.</p>
+          <div class="field"><label>Bot token</label><input id="setBot" placeholder="123456:ABC..."></div>
+          <div class="field"><label>Chat ID</label><input id="setChat" placeholder="123456789"></div>
+          <div class="row2"><button class="btn btn-primary" id="saveMyBot">Save</button><button class="btn btn-ghost" id="testMyBot">Send test ✈</button></div>
+        </div>
+        <div class="card"><h3>Password</h3>
+          <div class="field"><label>Old password (skip if admin reset)</label><input id="pwOld" type="password"></div>
+          <div class="field"><label>New password</label><input id="pwNew" type="password"></div>
+          <button class="btn btn-ghost wfull" id="changePwBtn">Change password</button>
+          <div id="adminSettings" style="margin-top:16px;display:none"><h3>All-panel bot (fallback)</h3><div class="hint" id="tgStatus" style="margin:6px 0 10px">Telegram: checking…</div><div class="field"><label>Global bot</label><input id="gBot"></div><div class="field"><label>Global chat</label><input id="gChat"></div><button class="btn btn-ghost btn-sm" id="saveGlobal">Save global</button></div>
+        </div>
+        <div class="card coin-pipeline-card" id="watchCard" style="display:none"><span class="hero-kicker">ADMIN · COIN PIPELINE</span><h3>Choose where each coin can trade</h3><p class="hint">1. Add a coin to Backtest. 2. Run a completed Backtest. 3. Promote it to Live when you approve. Existing Live coins are unchanged.</p>
+          <div class="coin-pipeline-toolbar"><input id="coinPipelineSearch" type="search" placeholder="Search coin, e.g. ETH" aria-label="Search margin coins"><div class="coin-pipeline-filters" role="group" aria-label="Coin stage"><button type="button" data-coin-filter="all" class="active">All</button><button type="button" data-coin-filter="backtest">Backtest</button><button type="button" data-coin-filter="live">Live</button></div><span id="wlCount"></span></div>
+          <div id="wlBoxes" class="coin-pipeline-list"></div><div class="hint" id="wlMarketStatus" role="status"></div>
+        </div>
+        <div class="card" id="gitBackupCard"><h3>Encrypted GitHub backup</h3><p class="hint">Every six hours while the panel is running, it encrypts a fresh SQLite snapshot and pushes it with code changes. Raw database files, credentials and readable local exports remain off GitHub.</p><div id="gitBackupStatus" role="status" aria-live="polite">Checking backup status…</div><button class="btn btn-ghost btn-sm" id="gitSyncNow" style="margin-top:12px">Sync and verify now</button><p class="hint" style="margin-top:10px">To restore a downloaded snapshot into a new file: <code>node scripts/restore_git_backup.js data/db-backup.enc restored.db</code>. Keep the key in your local .env safe.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg" id="acctModal"><div class="modal">
+  <h3 id="acctModalTitle">Add Nobitex account</h3><p>Name + API link = new user + new login. Easy.</p>
+  <div class="field"><label>Account name *</label><input id="fName" placeholder="Ali — Spot 1"></div>
+  <div class="field"><label>Nobitex token (old way, optional)</label><input id="fToken" placeholder="Token from Nobitex panel" class="mono"></div>
+  <div class="row2"><div class="field"><label>API key — public (new way)</label><input id="fKey" placeholder="XXXX…" class="mono"></div><div class="field"><label>API secret — private, never shown</label><input id="fSecret" type="password" placeholder="write once, saved safe" class="mono"></div></div>
+  <div class="row2"><div class="field"><label>Panel username (auto if empty)</label><input id="fUser" placeholder="ali_spot_1"></div><div class="field"><label>Panel password (auto if empty)</label><input id="fPass" placeholder="auto"></div></div>
+  <div class="row2"><div class="field"><label>Bot token (optional)</label><input id="fBot" placeholder="123:ABC"></div><div class="field"><label>Chat ID (optional)</label><input id="fChat" placeholder="987654"></div></div>
+  <div class="err" id="acctErr"></div>
+  <div class="row2"><button class="btn btn-ghost" id="closeAcctModal">Close</button><button class="btn btn-primary" id="saveAcctBtn">Create user ✓</button></div>
+  <div class="hint" id="oncePass" style="display:none"></div>
+</div></div>
+
+<div class="modal-bg" id="rcptModal"><div class="modal" style="max-width:860px;max-height:88vh;overflow:auto">
+  <h3 id="rcptTitle">Nobitex record</h3>
+  <div id="rcptBody" style="font-size:13px;color:var(--text)">loading…</div>
+  <div class="row2" style="margin-top:12px"><button class="btn btn-ghost" id="closeRcpt">Close</button><button class="btn btn-primary" id="rcptRefresh">↻ Ask Nobitex again</button></div>
+  <div class="hint">Everything above is read <b>from Nobitex itself</b> just now (position status + your fills), not from this panel's own book. In the Nobitex app the same trade appears in <b>Margin → positions (closed)</b> and its fills in <b>trade history</b> for that coin — match by time, price and the position / trade IDs above. <a href="https://nobitex.ir" target="_blank" rel="noopener">Open Nobitex ↗</a></div>
+</div></div>
+
+
+<div class="toast-zone" id="toasts"></div>
+  <script src="app.js?v=workspace-redesign-1"></script>
+</body>
+</html>

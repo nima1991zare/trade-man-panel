@@ -1,0 +1,184 @@
+{
+  "baseline": {
+    "older": {
+      "signals": 45,
+      "trades": 35,
+      "wins": 31,
+      "end": 188.43,
+      "profitPct": 154.63,
+      "maxDdPct": 54.48
+    },
+    "newer": {
+      "signals": 28,
+      "trades": 18,
+      "wins": 16,
+      "end": 121.26,
+      "profitPct": 63.87,
+      "maxDdPct": 13.04
+    },
+    "full": {
+      "signals": 73,
+      "trades": 53,
+      "wins": 47,
+      "end": 308.76,
+      "profitPct": 317.25,
+      "maxDdPct": 54.48
+    }
+  },
+  "fvgOnlyRsi40": {
+    "older": {
+      "signals": 2,
+      "trades": 2,
+      "wins": 2,
+      "end": 78.01,
+      "profitPct": 5.42,
+      "maxDdPct": 0
+    },
+    "newer": {
+      "signals": 7,
+      "trades": 4,
+      "wins": 3,
+      "end": 66.17,
+      "profitPct": -10.58,
+      "maxDdPct": 26.62
+    },
+    "full": {
+      "signals": 9,
+      "trades": 6,
+      "wins": 5,
+      "end": 69.76,
+      "profitPct": -5.73,
+      "maxDdPct": 26.62
+    }
+  },
+  "withFvgRsi40": {
+    "older": {
+      "signals": 47,
+      "trades": 37,
+      "wins": 33,
+      "end": 198.63,
+      "profitPct": 168.42,
+      "maxDdPct": 54.48
+    },
+    "newer": {
+      "signals": 35,
+      "trades": 20,
+      "wins": 17,
+      "end": 96.15,
+      "profitPct": 29.93,
+      "maxDdPct": 26.62
+    },
+    "full": {
+      "signals": 82,
+      "trades": 57,
+      "wins": 50,
+      "end": 258.09,
+      "profitPct": 248.77,
+      "maxDdPct": 54.48
+    }
+  },
+  "fvgOnlyRsi50": {
+    "older": {
+      "signals": 53,
+      "trades": 41,
+      "wins": 26,
+      "end": 2.51,
+      "profitPct": -96.61,
+      "maxDdPct": 97
+    },
+    "newer": {
+      "signals": 61,
+      "trades": 32,
+      "wins": 27,
+      "end": 105.81,
+      "profitPct": 42.99,
+      "maxDdPct": 26.68
+    },
+    "full": {
+      "signals": 114,
+      "trades": 73,
+      "wins": 53,
+      "end": 3.59,
+      "profitPct": -95.15,
+      "maxDdPct": 97.74
+    }
+  },
+  "withFvgRsi50": {
+    "older": {
+      "signals": 98,
+      "trades": 61,
+      "wins": 45,
+      "end": 5.46,
+      "profitPct": -92.62,
+      "maxDdPct": 96.08
+    },
+    "newer": {
+      "signals": 89,
+      "trades": 42,
+      "wins": 36,
+      "end": 147.54,
+      "profitPct": 99.38,
+      "maxDdPct": 26.68
+    },
+    "full": {
+      "signals": 187,
+      "trades": 103,
+      "wins": 81,
+      "end": 10.89,
+      "profitPct": -85.29,
+      "maxDdPct": 96.87
+    }
+  },
+  "fvgOnlyRsi60": {
+    "older": {
+      "signals": 188,
+      "trades": 74,
+      "wins": 49,
+      "end": 0.49,
+      "profitPct": -99.33,
+      "maxDdPct": 99.36
+    },
+    "newer": {
+      "signals": 229,
+      "trades": 95,
+      "wins": 77,
+      "end": 40.76,
+      "profitPct": -44.92,
+      "maxDdPct": 62.7
+    },
+    "full": {
+      "signals": 417,
+      "trades": 74,
+      "wins": 49,
+      "end": 0.49,
+      "profitPct": -99.33,
+      "maxDdPct": 99.36
+    }
+  },
+  "withFvgRsi60": {
+    "older": {
+      "signals": 233,
+      "trades": 108,
+      "wins": 77,
+      "end": 0.42,
+      "profitPct": -99.44,
+      "maxDdPct": 99.48
+    },
+    "newer": {
+      "signals": 257,
+      "trades": 105,
+      "wins": 86,
+      "end": 53.29,
+      "profitPct": -27.99,
+      "maxDdPct": 60.59
+    },
+    "full": {
+      "signals": 490,
+      "trades": 108,
+      "wins": 77,
+      "end": 0.42,
+      "profitPct": -99.44,
+      "maxDdPct": 99.48
+    }
+  }
+}

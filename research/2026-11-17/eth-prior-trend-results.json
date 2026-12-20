@@ -1,0 +1,52 @@
+{
+  "train": {
+    "return_pct": -0.3681829233721179,
+    "trades": 9,
+    "win_rate": 22.22222222222222,
+    "profit_factor": 0.8360516539296237,
+    "max_drawdown_pct": 2.185776248245969,
+    "commission": 5.961157171086406,
+    "slippage": 5.961151213094728,
+    "funding": -1.064020250443747,
+    "avg_used_leverage": 0.06633360733696217,
+    "max_used_leverage": 0.07504275377142239
+  },
+  "validation": {
+    "return_pct": 2.1982152998558435,
+    "trades": 6,
+    "win_rate": 33.33333333333333,
+    "profit_factor": 2.863682583752318,
+    "max_drawdown_pct": 1.4765017032245376,
+    "commission": 3.9943786362160036,
+    "slippage": 3.9944374246454153,
+    "funding": -7.343373466160592,
+    "avg_used_leverage": 0.06330717143437435,
+    "max_used_leverage": 0.06498422611319266
+  },
+  "test": {
+    "return_pct": -0.9511134769593754,
+    "trades": 5,
+    "win_rate": 0.0,
+    "profit_factor": 0.0,
+    "max_drawdown_pct": 1.1820662104512536,
+    "commission": 3.4479495046924487,
+    "slippage": 3.447927720470624,
+    "funding": -1.0785845741905409,
+    "avg_used_leverage": 0.0696239724309359,
+    "max_used_leverage": 0.07589339089077386
+  },
+  "full_year": {
+    "return_pct": 0.8534967395315673,
+    "trades": 20,
+    "win_rate": 20.0,
+    "profit_factor": 1.1944482668989342,
+    "max_drawdown_pct": 2.909537529035266,
+    "commission": 13.451598226037376,
+    "slippage": 13.451628658909108,
+    "funding": -9.4785923958691,
+    "avg_used_leverage": 0.06624826783967926,
+    "max_used_leverage": 0.07589339089077386
+  },
+  "bar_count": 38016,
+  "funding_count": 1095
+}
