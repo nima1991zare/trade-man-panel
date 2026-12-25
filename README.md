@@ -29,3 +29,14 @@ Node.js 20+ recommended. SQLite state stays in local `data/`.
 - `research/` ? strategy research notes and scripts
 
 Part of the Nima portfolio: https://nimabuild.podu.dev/
+
+---
+
+### Built by Nima Zare
+
+**Nima Zare** — Full-Stack Developer & Product Builder · Shiraz, Iran · remote worldwide
+
+- Portfolio: [nimabuild.podu.dev](https://nimabuild.podu.dev/)
+- GitHub: [@nimabuild](https://github.com/nimabuild)
+- LinkedIn: [nima-zare-dev](https://www.linkedin.com/in/nima-zare-dev/)
+- Email: nima1991zare@gmail.com
