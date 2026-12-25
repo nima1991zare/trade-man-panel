@@ -7,7 +7,7 @@ authors:
     given-names: Nima
     email: nima1991zare@gmail.com
     website: "https://nimabuild.podu.dev/"
-repository-code: "https://github.com/nimabuild/trade-man-panel"
+repository-code: "https://github.com/nima1991zare/trade-man-panel"
 url: "https://nimabuild.podu.dev/"
 abstract: "Self-hosted Nobitex trading panel with paper/live margin agent, backtester and Python ML helper - by Nima Zare"
 keywords:
